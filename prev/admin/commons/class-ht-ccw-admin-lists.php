@@ -2,7 +2,6 @@
 /**
  * some common things in admin .. 
  * Animations .. 
- * 
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -10,7 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 if ( ! class_exists( 'HT_CCW_Admin_lists' ) ) :
 
 class HT_CCW_Admin_lists {
-
 
     /**
      * If new animation have to add - add the animation name here
@@ -21,8 +19,6 @@ class HT_CCW_Admin_lists {
         'bounce',
         'tada',
     );
-
-
 
 }
 

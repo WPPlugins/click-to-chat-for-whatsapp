@@ -2,14 +2,14 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-$s6_color = $a['s6_color'];
-$s6_hover_color = $a['s6_hover_color'];
-$s6_icon_size = $a['s6_icon_size'];
-$s6_circle_background_color = $a['s6_circle_background_color'];
-$s6_circle_background_hover_color = $a['s6_circle_background_hover_color'];
-$s6_circle_height = $a['s6_circle_height'];
-$s6_circle_width = $a['s6_circle_width'];
-$s6_line_height = $a['s6_line_height'];
+$s6_color = esc_attr($a['s6_color']);
+$s6_hover_color = esc_attr($a['s6_hover_color']);
+$s6_icon_size = esc_attr($a['s6_icon_size']);
+$s6_circle_background_color = esc_attr($a['s6_circle_background_color']);
+$s6_circle_background_hover_color = esc_attr($a['s6_circle_background_hover_color']);
+$s6_circle_height = esc_attr($a['s6_circle_height']);
+$s6_circle_width = esc_attr($a['s6_circle_width']);
+$s6_line_height = esc_attr($a['s6_line_height']);
 
 
 $s6_color = $s6_color;

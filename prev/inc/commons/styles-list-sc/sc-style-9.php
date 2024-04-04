@@ -2,7 +2,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-$s9_icon_size = $a['s9_icon_size'];
+$s9_icon_size = esc_attr($a['s9_icon_size']);
 
 
 $s9_icon_size = $s9_icon_size;

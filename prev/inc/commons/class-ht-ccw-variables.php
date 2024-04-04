@@ -1,20 +1,8 @@
 <?php
 /**
- * Varibales to use among plugin - try to avoid globals .. 
+ * Variables to use among plugin - try to avoid globals .. 
  * replaced variables.php 
- * 
- * @method get_option retuns options table 'ccw_options' values
- * 
- * use like .. 
- * 
- * ht_ccw()->variables->get_option['enable'];
- * or
- * $values = ht_ccw()->variables->get_option;
- *      $values["enable"];
- *      $values["number"];
- * 
  */
-
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -24,14 +12,9 @@ class HT_CCW_Variables {
 
     /**
      * db options table - ccw_options values
-     * 
      * @var array get_options ccw_options
-     * 
-     * 
-   
      */
     public $get_option;
-
 
     public function __construct() {
         $this->get_option();
@@ -45,8 +28,6 @@ class HT_CCW_Variables {
     //     $ccw_enable = esc_attr( $this->get_option['enable'] );
     //     return $ccw_enable;
     // }
-
-
 
 }
 

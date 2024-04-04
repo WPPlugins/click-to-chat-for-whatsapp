@@ -1,33 +1,23 @@
-/**
- * Admin JavaScript
- */
-
+// Click to Chat - prev
 jQuery(document).ready(function($) {
   // wpColorPicker
   $('.color-wp').wpColorPicker();
 });
 
-
-
-
 // initialize materialize function .. 
 document.addEventListener('DOMContentLoaded', function() {
-
   // select
   var elems = document.querySelectorAll('select');
-  var instances = M.FormSelect.init(elems, {});
+  M.FormSelect.init(elems, {});
 
   // Collapsible
   var elems = document.querySelectorAll('.collapsible');
-  var instances = M.Collapsible.init(elems, {});
+  M.Collapsible.init(elems, {});
 
 });
 
 
 jQuery(document).ready(function () {
-
-  // jQuery('.color-wp').wpColorPicker();
-
 
   let position = document.querySelectorAll('.position');
 
@@ -88,62 +78,4 @@ jQuery(document).ready(function () {
 
   });
 
-
-  // can impove this code -  
-  // https://stackoverflow.com/a/32631357/2591092
-  // https://stackoverflow.com/questions/11208021/jquery-add-css-class-depending-on-selectbox-option
-
 });
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-// makes an ajax call
-// if ccw_admin_sidebar_card option is not set or not equal to hide
-//  then show the card  - set display: block
-jQuery.post(
-    ajaxurl, 
-    {
-        'action': 'ccw_admin_sidebar',
-    }, 
-    function(response){
-        if ( 'hide' !== response ) {
-            var wca_card = document.querySelector(".wca_card");
-            if ( wca_card ) {
-                wca_card.style.display = "block";
-            }
-        }
-    }
-);
-
-
-// when clicked on hide card at admin sidebar
-// makes an ajax call an update / create the ccw_admin_sidebar_card option to hide
-function ccw_hide_admin_sidebar_card() {
-
-    jQuery.post(
-        ajaxurl, 
-        {
-            'action': 'ccw_hide_admin_sidebar_card',
-        }, 
-    );
-
-    var wca_card = document.querySelector(".wca_card");
-
-    if  ( wca_card ) {
-        wca_card.style.display = "none";
-    }
-    
-}

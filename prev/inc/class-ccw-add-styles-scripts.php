@@ -6,9 +6,6 @@
  * mdstyle8.css  - style 8 needed - 
  *                  for floating style added with conditons - in this file
  *                  for shortcodes added at there related template files.. ( sc-style- .php )
- * for shortcode - if user faces issue, as style apply to elements later 
- *      - then uncomment - wp_enqueue_style('ccw_mdstyle8_css'); - ( 36th line or near .. )
- * 
  * 
  * @package ccw
  * @since 1.0
@@ -27,15 +24,15 @@ class CCW_Add_Styles_Scripts {
 	 */
     function ccw_register_files() {
 
-        wp_register_style('ccw_main_css', plugins_url( 'prev/assets/css/mainstyles.css', HT_CCW_PLUGIN_FILE ), '', HT_CCW_VERSION );
+        wp_register_style('ccw_main_css', plugins_url( 'prev/assets/css/mainstyles.css', HT_CTC_PLUGIN_FILE ), '', HT_CTC_VERSION );
         wp_enqueue_style('ccw_main_css');
         
         
-        wp_register_style('ccw_mdstyle8_css', plugins_url( 'prev/assets/css/mdstyle8.css', HT_CCW_PLUGIN_FILE ), '', HT_CCW_VERSION );
+        wp_register_style('ccw_mdstyle8_css', plugins_url( 'new/inc/assets/css/mdstyle8.css', HT_CTC_PLUGIN_FILE ), '', HT_CTC_VERSION );
         // needs - s8
         // wp_enqueue_style('ccw_mdstyle8_css');
         
-        wp_enqueue_script( 'ccw_app', plugins_url( 'prev/assets/js/app.js', HT_CCW_PLUGIN_FILE ), array ( 'jquery' ), HT_CCW_VERSION, true );
+        wp_enqueue_script( 'ccw_app', plugins_url( 'prev/assets/js/app.js', HT_CTC_PLUGIN_FILE ), array ( 'jquery' ), HT_CTC_VERSION, true );
 
         // As now - for floating style - enqueue md style added like this
         // but for shortcodes enqueue while calling that template file

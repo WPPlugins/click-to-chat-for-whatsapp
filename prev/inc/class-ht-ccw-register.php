@@ -25,7 +25,7 @@ class HT_CCW_Register {
         }
 
         // add default values to options db 
-        include_once( HT_CCW_PLUGIN_DIR . '/prev/admin/default-values.php' );
+        include_once HT_CTC_PLUGIN_DIR . '/prev/admin/default-values.php';
     }
     
     // when plugin deactivate
@@ -40,8 +40,9 @@ class HT_CCW_Register {
     public static function version_check() {
         
         $ccw_plugin_details = get_option('ccw_plugin_details');
-    
-        if ( HT_CCW_VERSION !== $ccw_plugin_details['version'] ) {
+
+        $version = (isset($ccw_plugin_details['version'])) ? esc_attr($ccw_plugin_details['version']) : '';
+        if ( HT_CTC_VERSION !== $version ) {
             //  to update the plugin - just like activate plugin
             self::activate();
 

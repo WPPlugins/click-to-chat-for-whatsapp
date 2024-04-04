@@ -1,7 +1,7 @@
 <?php
 /**
 * shortcodes 
-* base shorcode name is [chat]
+* base shortcode name is [chat]
 * for list of attribute support check  -> shortcode_atts ( $a )
 *
 * @package ccw
@@ -17,7 +17,7 @@ class CCW_Shortcode {
 
     //  Register shortcode
     public function ccw_shortcodes_init() {
-        $shortcode_name = ht_ccw()->variables->get_option['shortcode'];
+        $shortcode_name = esc_attr( ht_ccw()->variables->get_option['shortcode'] );
         // add_shortcode('chat', 'shortcode');
         add_shortcode( $shortcode_name, array( $this, 'shortcode' ) );
     }
@@ -42,7 +42,7 @@ class CCW_Shortcode {
          * there is an advantage if return here - 
          *  instead of doing this before loading this file.
          * 
-         * now the shorcode exists - what ever
+         * now the shortcode exists - what ever
          * If return here - 
          *   there is no content for that
          *   so shortcode added in post will be hide / null.
@@ -92,7 +92,6 @@ class CCW_Shortcode {
                 's2_decoration_onhover' => esc_attr( $ccw_options_cs['s2_decoration_onhover'] ),
                 
                 's3_icon_size' => esc_attr( $ccw_options_cs['s3_icon_size'] ),
-                's3_icon_type' => esc_attr( $ccw_options_cs['s3_icon_type'] ),
             
                 's4_text_color' => esc_attr( $ccw_options_cs['s4_text_color'] ),
                 's4_background_color' => esc_attr( $ccw_options_cs['s4_background_color'] ),
@@ -140,14 +139,14 @@ class CCW_Shortcode {
                 
                 
             ), $atts, $shortcode );
-        // use like -  '.$a["title"].'   
+        // use like -  '.esc_attr($a["title"]).'   
         
 
-        $num   = $a["num"];
+        $num   = esc_attr($a["num"]);
 
         // initial text
         $page_url = get_permalink();
-        $text = $a["text"];
+        $text = esc_attr($a["text"]);
         $initial_text = str_replace( '{{url}}', $page_url, $text );;
 
     
@@ -156,13 +155,13 @@ class CCW_Shortcode {
 
         // hide based on device type
         // "string" true or "true" not boolean - boolean means is exists like ..
-        $hide_mobile = $a["hide_mobile"];
-        $hide_desktop = $a["hide_desktop"];
+        $hide_mobile = esc_attr($a["hide_mobile"]);
+        $hide_desktop = esc_attr($a["hide_desktop"]);
 
         $redirect = "";
 
-        $is_group = $a["type"];
-        $group_id = $a["group_id"];
+        $is_group = esc_attr($a["type"]);
+        $group_id = esc_attr($a["group_id"]);
 
         /**
          * If type = group_chat , then only it consider as group chat,
@@ -175,13 +174,10 @@ class CCW_Shortcode {
             }
 
             if ( 'group_chat' == $is_group ) {
-                // $redirect_page = plugins_url( "prev/inc/whatsapp-url-group.php?id=$group_id", HT_CCW_PLUGIN_FILE );
-                $img_click_link = "window.open('https://chat.whatsapp.com/$group_id', '_blank')";
+                $img_click_link = "window.open('https://chat.whatsapp.com/$group_id', '_blank', 'noreferrer')";
                 $redirect_a = "https://chat.whatsapp.com/$group_id";
             } else {
-                // $base_url = plugins_url( "prev/inc/whatsapp-url.php", HT_CCW_PLUGIN_FILE );
-                // $redirect_page = $base_url . "?num=$num&text=$initial_text&m=$is_mobile";
-                $img_click_link = "window.open('https://api.whatsapp.com/send?phone=$num&text=$initial_text', '_blank')";
+                $img_click_link = "window.open('https://api.whatsapp.com/send?phone=$num&text=$initial_text', '_blank', 'noreferrer')";
                 $redirect_a = "https://api.whatsapp.com/send?phone=$num&text=$initial_text";
             }
         } else {
@@ -194,13 +190,10 @@ class CCW_Shortcode {
 
                 // App First - so mobile based url
                 if ( 'group_chat' == $is_group ) {
-                    // $redirect_page = plugins_url( "prev/inc/whatsapp-url-group.php?id=$group_id", HT_CCW_PLUGIN_FILE );
-                    $img_click_link = "window.open('https://chat.whatsapp.com/$group_id', '_blank')";
+                    $img_click_link = "window.open('https://chat.whatsapp.com/$group_id', '_blank', 'noreferrer')";
                     $redirect_a = "https://chat.whatsapp.com/$group_id";
                 } else {
-                    // $base_url = plugins_url( "prev/inc/whatsapp-url.php", HT_CCW_PLUGIN_FILE );
-                    // $redirect_page = $base_url . "?num=$num&text=$initial_text&m=1";
-                    $img_click_link = "window.open('https://api.whatsapp.com/send?phone=$num&text=$initial_text', '_blank')";
+                    $img_click_link = "window.open('https://api.whatsapp.com/send?phone=$num&text=$initial_text', '_blank', 'noreferrer')";
                     $redirect_a = "https://api.whatsapp.com/send?phone=$num&text=$initial_text";
                 }
 
@@ -208,13 +201,10 @@ class CCW_Shortcode {
                 
                 // General - Desktop url
                 if ( 'group_chat' == $is_group ) {
-                    // $redirect_page = plugins_url( "prev/inc/whatsapp-url-group.php?id=$group_id", HT_CCW_PLUGIN_FILE );
-                    $img_click_link = "window.open('https://chat.whatsapp.com/$group_id', '_blank')";
+                    $img_click_link = "window.open('https://chat.whatsapp.com/$group_id', '_blank', 'noreferrer')";
                     $redirect_a = "https://chat.whatsapp.com/$group_id";
                 } else {
-                    // $base_url = plugins_url( "prev/inc/whatsapp-url.php", HT_CCW_PLUGIN_FILE );
-                    // $redirect_page = $base_url . "?num=$num&text=$initial_text&m=0";
-                    $img_click_link = "window.open('https://web.whatsapp.com/send?phone=$num&text=$initial_text', '_blank')";
+                    $img_click_link = "window.open('https://web.whatsapp.com/send?phone=$num&text=$initial_text', '_blank', 'noreferrer')";
                     $redirect_a = "https://web.whatsapp.com/send?phone=$num&text=$initial_text";
                 }
             }
@@ -223,20 +213,17 @@ class CCW_Shortcode {
         }
 
 
-        // $redirect_page = plugins_url( "/prev/inc/whatsapp-url.php?num=$num", HT_CCW_PLUGIN_FILE );
-        // $img_click_link = "window.open('https://web.whatsapp.com/send?phone=$num&text=', '_blank')";
-
-        $position   = $a["position"];
-        $top        = $a["top"];
-        $right      = $a["right"];
-        $bottom     = $a["bottom"];
-        $left       = $a["left"];
-        $home       = $a["home"];
+        $position   = esc_attr($a["position"]);
+        $top        = esc_attr($a["top"]);
+        $right      = esc_attr($a["right"]);
+        $bottom     = esc_attr($a["bottom"]);
+        $left       = esc_attr($a["left"]);
+        $home       = esc_attr($a["home"]);
         
         
         
         // style - 9 - green square
-        $img_link_s9 = plugins_url("./prev/assets/img/whatsapp-icon-square.svg", HT_CCW_PLUGIN_FILE );
+        $img_link_s9 = plugins_url("./new/inc/assets/img/whatsapp-icon-square.svg", HT_CTC_PLUGIN_FILE );
 
         
         $css = '';
@@ -263,7 +250,7 @@ class CCW_Shortcode {
                 $css .= 'display:none;';
         }
 
-        // By default postion: fixed style hide on home screen, 
+        // By default position: fixed style hide on home screen, 
         // if plan to show, then add hide='show' ( actually something not equal to 'hide' )
         if ( 'fixed' == $position && 'show' !== $home &&  ( is_home() || is_category() || is_archive() ) ) {
             $css .= 'display:none;';
@@ -272,27 +259,29 @@ class CCW_Shortcode {
 
         // to fix inline issue ..
         $inline_issue = '';
-        if ( 'true' == $a["inline_issue"] ) {
-            // adds inline_issue class name
+        if ( 'true' == esc_attr($a["inline_issue"]) ) {
+            // if "true" adds inline_issue class name
             $inline_issue = 'inline_issue';
         }
 
-        $style = $a["style"];
+        $style = esc_attr($a["style"]);
+
+        if ( '4.1' == $style ) {
+            $style = '4';
+            $inline_issue = 'inline_issue';
+        }
 
         $o = '';
 
         // shortcode template file path
-        $sc_path = plugin_dir_path( HT_CCW_PLUGIN_FILE ) . 'prev/inc/commons/styles-list-sc/sc-style-' . $style. '.php';
+        $sc_path = plugin_dir_path( HT_CTC_PLUGIN_FILE ) . 'prev/inc/commons/styles-list-sc/sc-style-' . $style. '.php';
 
         if ( is_file( $sc_path ) ) {
             include $sc_path;
         } else {
-            // this is style-3 - if style added using shortcode not exits
-            // [chat] default style is what added using plugin settings page
-            $s3_icon_type = $a['s3_icon_type'];
-            $img_link = plugins_url("./prev/assets/img/whatsapp-logo.$s3_icon_type", HT_CCW_PLUGIN_FILE );
+            $img_link = plugins_url("./new/inc/assets/img/whatsapp-logo.svg", HT_CTC_PLUGIN_FILE );
             $o .= '<div class="ccw_plugin">';
-            $o .= '<img class="img-icon-sc sc_item pointer style-3-sc" src="'.$img_link.'" alt="WhatsApp chat" onclick="'.$img_click_link.'" style="height: 36px; '.$css.' " >';
+            $o .= '<img class="img-icon-sc sc_item pointer style-3-sc" src="'.$img_link.'" alt="WhatsApp chat" onclick="'.$img_click_link.'" style="height: 50px; '.$css.' " >';
             $o .= '</div>';
         }
 

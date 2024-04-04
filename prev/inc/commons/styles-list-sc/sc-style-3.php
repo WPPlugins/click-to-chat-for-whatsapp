@@ -2,10 +2,9 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-$s3_icon_size = $a['s3_icon_size'];
-$s3_icon_type = $a['s3_icon_type'];
+$s3_icon_size = esc_attr($a['s3_icon_size']);
 
-$img_link = plugins_url("./prev/assets/img/whatsapp-logo.$s3_icon_type", HT_CCW_PLUGIN_FILE );
+$img_link = plugins_url("./new/inc/assets/img/whatsapp-logo.svg", HT_CTC_PLUGIN_FILE );
 
 
 $s3_icon_size = $s3_icon_size;
