@@ -28,6 +28,7 @@ class HT_CTC_Scripts {
     function register_scripts() {
 
         $os = get_option('ht_ctc_othersettings');
+        $cb = get_option('ht_ctc_code_blocks');
 
         /**
          * if amp_is_request no need to add scripts.
@@ -49,12 +50,11 @@ class HT_CTC_Scripts {
         // js
         $css = 'main.css';
         $js = 'app.js';
-        // $js = '332.app.js';
         $woo_js = 'woo.js';
         $group_js = 'group.js';
         $share_js = 'share.js';
 
-        if ( isset($os['debug_mode']) ) {
+        if ( defined('HT_CTC_DEBUG_MODE') ) {
             $css = 'dev/main.dev.css';
             $js = 'dev/app.dev.js';
             $woo_js = 'dev/woo.dev.js';
@@ -81,6 +81,30 @@ class HT_CTC_Scripts {
                 wp_enqueue_script( 'ht_ctc_woo_js', plugins_url( "new/inc/assets/js/$woo_js", HT_CTC_PLUGIN_FILE ), array ( 'jquery' ), HT_CTC_VERSION, $load_app_js_bottom );
             }
 
+        }
+
+        /**
+         * Custom css
+         * custom css code. ht_ctc_main_css - already enqueued above
+         * dont use esc_attr. quotes, .. may not work.
+         */
+        $custom_css = ( isset ( $cb['custom_css'] ) ) ? ( $cb['custom_css'] ) : '';
+
+        if ( '' !== $custom_css ) {
+
+            if ( function_exists('sanitize_textarea_field') ) {
+                $custom_css = sanitize_text_field( $custom_css );
+            } else {
+                $custom_css = '';
+            }
+
+            // to compress css
+            $custom_css = preg_replace( '/\s+/', ' ', $custom_css );
+
+            $allowed_html = wp_kses_allowed_html( 'post' );
+		    $custom_css = wp_kses($custom_css, $allowed_html);
+
+            wp_add_inline_style( 'ht_ctc_main_css', $custom_css );
         }
 
 

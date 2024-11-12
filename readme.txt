@@ -1,14 +1,14 @@
 === Click to Chat - HoliThemes ===
-Requires at least: 4.6
-Tested up to: 6.5
+Requires at least: 4.7
+Tested up to: 6.7
 Requires PHP: 5.6
 Contributors: holithemes
-Stable tag: 4.0
-Tags: whatsapp, whatsapp business, click to chat, whatsapp chat, WhatsApp WooCommerce
+Stable tag: 4.12
+Tags: whatsapp, whatsapp business, click to chat, whatsapp chat, WooCommerce WhatsApp
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WhatsApp Chat🔥. Let's make your Web page visitors contact you through 'WhatsApp', 'WhatsApp Business'. Chat widget that matches your website design✅.
+WhatsApp Chat🔥. Let's make your Web page visitors contact you through 'WhatsApp', 'WhatsApp Business'. Add matching Widget✅
 
 == Description ==
 
@@ -20,9 +20,9 @@ WhatsApp Chat. Let's make your Web page visitors contact you through "WhatsApp" 
 
 Add 'WhatsApp' or 'WhatsApp Business' Number and let your website visitors contact you with a single click.
 
-**📱 Mobile:**  Navigate to WhatsApp Mobile App.
+**📱 Mobile:**  Open the WhatsApp Mobile App for a seamless connection.
 
-**💻 Desktop:** Navigate to the WhatsApp Desktop App or Web WhatsApp page (web.whatsapp.com)
+**💻 Desktop:** Direct visitors to the WhatsApp Desktop App or Web WhatsApp page (web.whatsapp.com)
 
 
 == 💎 Styles ==
@@ -198,7 +198,7 @@ Creates an Event when the user clicks on the WhatsApp Icon/button.
 
 [Google Analytics](https://holithemes.com/plugins/click-to-chat/google-analytics/)
 
-[Facebook Pixel](https://holithemes.com/plugins/click-to-chat/facebook-pixel/)
+[Meta Pixel](https://holithemes.com/plugins/click-to-chat/facebook-pixel/)
 
 [Google Ads Conversations](https://holithemes.com/plugins/click-to-chat/google-ads-conversion/)
 
@@ -221,6 +221,7 @@ Connect other applications using Integrate, Automation tools like Zapier, IFTTT,
     * Hide When Offline
     * Show/Hide on selected time range in a day
     * Show/Hide on selected days in a week
+* Display based on website visitor's country
 * Webhooks - Dynamic variables
     * {url} - replace with current page URL
     * {time} - time the user interacted with WhatsApp Button/Icon
@@ -280,6 +281,7 @@ PRO:
 * Selected time range in a day
 * Selected Days in a week
 * Website visitor login status
+* Website visitor country
 
 == ✅ Opt-in ==
 
@@ -341,7 +343,7 @@ Help by [Translating the plugin](https://translate.wordpress.org/projects/wp-plu
 1. Webhooks
 1. prefilled, call to action for WooCommerce single product pages
 1. Animations
-1. Analytics - Google Analytics, Facebook Pixel, Google Ads Conversations
+1. Analytics - Google Analytics, Meta Pixel, Google Ads Conversations
 
 
 == Installation ==
@@ -367,12 +369,12 @@ country code +1
 number: 6123456789
 ** WhatsApp number: 16123456789 **
 
-[https://holithemes.com/plugins/click-to-chat/whatsapp-number/](WhatsApp Number)
+(WhatsApp Number)[https://holithemes.com/plugins/click-to-chat/whatsapp-number/]
 
 
 = Pre-filled Message =
 
-Makes the users start the conversation easily.
+Text that appears in the WhatsApp chat window when the user clicks on the WhatsApp.
 
 Add variables to change values dynamically  
 `
@@ -384,16 +386,17 @@ Add variables to change values dynamically
 E.g.
 
     Hi {site}!!
-    Name: 
     I like to know more information about this {title}, {url}.
 
-Additional variables for WooCommerce single product pages  
-```
+Variables for WooCommerce single product pages  
+
+
+`
 {product} -> Product Name
 {price} -> Product Price (current price might be the sale price/regular price)
 {regular_price} -> Regular product price (with out any sale)
 {sku} ->Stock keeping unit
-```
+`
 
 E.g.
 
@@ -404,28 +407,16 @@ E.g.
 
 With this prefilled text, we can know from which page the user started the conversation, the purpose of the contact, and their details
 
-= Call to Action =
-
-Text that appears along with the icon/button.
-
-E.g.
-
-`WhatsApp us`
-
-For WooCommerce single product pages
-E.g.
-
-`Chat to buy, only {sku} stock left`
+[Pre-filled Message](https://holithemes.com/plugins/click-to-chat/pre-filled-message/)
+[Pre-filled Message for WooCommerce](https://holithemes.com/plugins/click-to-chat/woocommerce-single-product-pages/)
 
 = Select Styles =
 
-Select styles based on Device.
-* Style for Desktop
-* Style for Mobile
-
-**For selecting styles: plugin detects the device(mobile, desktop) based on HTTP User Agent (using wp_is_mobile)**
-
-Styles are customizable according to website theme.
+Select Styles/widget that matches the design
+* customize the style to match the website design.
+* Add your own Image/GIF
+* Custom Element/Design (convert any element to a WhatsApp Chat element)
+* Select differnt Styles for mobile, desktop to match the website design.
 
 = Position to place the styles =
 
@@ -451,39 +442,17 @@ Plugin supports all CSS units as the suffix. (px, %, rem,...)
 
 [position to place](https://holithemes.com/plugins/click-to-chat/position-to-place/)
 
-= Localization - WPML, Polylang =
-
-From WPML, Polylang Settings -> 'String Translations' and filter strings to 'Click to chat for WhatsApp' and change value based on language.
-
-* User Input (Plugin Settings values): - 'Click to chat for WhatsApp'  
-* Admin strings (Plugin Settings) - text domain: 'click-to-chat-for-whatsapp'
-
-> Help plugin by [Translating Setting page, Readme text](https://translate.wordpress.org/projects/wp-plugins/click-to-chat-for-whatsapp/)
-
-= Shortcodes Attributes =
-
-Shortcodes by default get values from the plugin settings page. Overwrite these values using attributes.
-
-- number
-- call_to_action
-- pre_filled
-- style
-
-E.g.
-
-    [ht-ctc-chat number=915123456789]
-
-[Shortcodes for Chat](https://holithemes.com/plugins/click-to-chat/shortcodes-chat/)
-
 = GDPR = 
 
 "Click to Chat" don't collect any of the user data and don't use cookies.
 
-= Opt-in =
-
 User consent before starting the chat.
 
 [Opt-in](https://holithemes.com/plugins/click-to-chat/opt-in/)
+
+= Display only on selected countries =
+
+[Display based on country](https://holithemes.com/plugins/click-to-chat/display-based-on-country/)
 
 = Show/Hide on Selected pages/devices = 
 
@@ -492,6 +461,19 @@ User consent before starting the chat.
 [Hide only on selected pages](https://holithemes.com/plugins/click-to-chat/hide-only-on-selected-pages/)
 
 [Show/Hide on Mobile/Desktop](https://holithemes.com/plugins/click-to-chat/show-hide-on-mobile-desktop/)
+
+= Localization: Change number, content for each language / page =
+
+We can change values for each language if using WPML, Polylang for translation.
+
+[Multilingual](https://holithemes.com/plugins/click-to-chat/multilingual/)
+
+From WPML / Polylang Settings -> 'String Translations' and filter strings to 'Click to chat for WhatsApp' and change value based on language.
+
+* User Input (Plugin Settings values): - 'Click to chat for WhatsApp'  
+* Admin strings (Plugin Settings) - text domain: 'click-to-chat-for-whatsapp'
+
+[Page-level settings](https://holithemes.com/plugins/click-to-chat/change-values-at-page-level/)
 
 = WhatsApp Group Invite/chat = 
 
@@ -555,21 +537,16 @@ After Activating the plugin, add a WhatsApp Number in the plugin settings.
 
 == Changelog ==
 
-= 4.0 =
-* Enhancement: Greeting Chat window auto closes after user click to chat.
-* Fix: sanitize shortcode attribute values.
-* Fix: Opt-in message not able to consent for the first click.
-* Enhancement: Greeting dialog close button margin increases for better visibility.
+= 4.12 =
+* Fix: Custom CSS Code block not allowing quotes at front end
 
-= 3.35 =
-* Enhancement: Greetings Dialog Close button now with in the content box.
-* New: Preset option for Greetings dialog inital stage. opens by default on desktop and closes on mobile.
-* Fix: Greetings header online status badge for RTL Pages.
+= 4.11 =
+* New: Custom CSS Code block.
 
-= 3.34 =
-* NEW: Profile picture at the Greetings Dialog header 
-* NEW: online/offline status badge at Greetings Header Image
-* PRO: online/offline status badge color based on business hours
-* Enhancement: Select style interface updated
+= 4.10 =
+* Fix: Page level display settings for WooCommerce single product page
 
-[changelog](https://holithemes.com/plugins/click-to-chat/changelog/)
+= 4.9 =
+* Fix: Display based on device not working as expected on iPad Pro
+
+[Changelog](https://holithemes.com/plugins/click-to-chat/changelog/)

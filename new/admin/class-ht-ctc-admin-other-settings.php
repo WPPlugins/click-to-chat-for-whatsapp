@@ -82,12 +82,14 @@ class HT_CTC_Admin_Other_Settings {
     public function settings() {
 
         register_setting( 'ht_ctc_os_page_settings_fields', 'ht_ctc_othersettings' , array( $this, 'options_sanitize' ) );
+        register_setting( 'ht_ctc_os_page_settings_fields', 'ht_ctc_code_blocks' , array( $this, 'options_sanitize' ) );
         
         add_settings_section( 'ht_ctc_os_settings_sections_add', '', array( $this, 'main_settings_section_cb' ), 'ht_ctc_os_page_settings_sections_do' );
         
         add_settings_field( 'ht_ctc_animations', 'Animations', array( $this, 'ht_ctc_animations_cb' ), 'ht_ctc_os_page_settings_sections_do', 'ht_ctc_os_settings_sections_add' );
         add_settings_field( 'ht_ctc_analytics', 'Analytics', array( $this, 'ht_ctc_analytics_cb' ), 'ht_ctc_os_page_settings_sections_do', 'ht_ctc_os_settings_sections_add' );
         add_settings_field( 'ht_ctc_webhooks', 'Webhooks', array( $this, 'ht_ctc_webhooks_cb' ), 'ht_ctc_os_page_settings_sections_do', 'ht_ctc_os_settings_sections_add' );
+        add_settings_field( 'ht_ctc_custom_css', 'Custom CSS', array( $this, 'ht_ctc_custom_css_cb' ), 'ht_ctc_os_page_settings_sections_do', 'ht_ctc_os_settings_sections_add' );
         add_settings_field( 'ht_ctc_othersettings', 'Advanced Settings', array( $this, 'ht_ctc_othersettings_cb' ), 'ht_ctc_os_page_settings_sections_do', 'ht_ctc_os_settings_sections_add' );
         
     }
@@ -109,7 +111,8 @@ class HT_CTC_Admin_Other_Settings {
         ?>
         <ul class="collapsible" data-collapsible="accordion" id="ht_ctc_analytics">
         <li class="active have-sub-collapsible">
-        <div class="collapsible-header"><?php _e( 'Google Analytics, Facebook Pixel, Google Ads Conversion', 'click-to-chat-for-whatsapp' ); ?>
+        <div class="collapsible-header"><?php _e( 'Google Analytics, Meta Pixel, Google Ads Conversion', 'click-to-chat-for-whatsapp' ); ?>
+           <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
         
@@ -139,10 +142,12 @@ class HT_CTC_Admin_Other_Settings {
         <li class="">
         <div class="collapsible-header">
             <span><?php _e( 'Google Analytics', 'click-to-chat-for-whatsapp' ); ?></span>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
         <p>
+        <p class="description"><?php _e( 'If Google Analytics installed creates an Event there', 'click-to-chat-for-whatsapp' ); ?> - <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/google-analytics/"><?php _e( 'more info', 'click-to-chat-for-whatsapp' ); ?></a> </p>
+            <br>
             <label>
                 <input name="<?= $dbrow; ?>[g_an]" type="checkbox" value="<?= $g_an_value ?>" <?php checked( $google_analytics_checkbox, 1 ); ?> id="google_analytics" />
                 <span><?php _e( 'Google Analytics', 'click-to-chat-for-whatsapp' ); ?></span>
@@ -331,11 +336,21 @@ class HT_CTC_Admin_Other_Settings {
             </div>
                     
             <!-- todo:l we can add - click count, date, username, if woo... add product details, .... -->
-            <p class="description" style="margin:0px 10px;">Variables: {title}, {url}, {number} replace page title, url, and number that are assigned to the widget.</p>
+            <p class="description" style="margin:0px 10px;">Variables: {title}, {url}, and {number} replace the page's title, url, and number that were assigned to the widget.</p>
+
+            <details style="margin:7px 10px;">
+                <summary>PRO: Get Values from Cookies [[ ]] and URL Parameters [ ]</summary>
+                <p class="description" style="margin:8px 10px 0px 10px;">
+                    <strong>Fetch URL Parameter Values:</strong> To retrieve values from URL parameters, enclose the parameter name in a single square bracket <code>[]</code>. If the parameter doesn't exist, return blank. <br>
+                    Example: <code>[gclid]</code>, <code>[utm_source]</code> 
+                    <br>
+                    <strong>Fetch Cookie Values:</strong> To retrieve values from cookies, enclose the cookie name in double square brackets <code>[[]]</code>. If the cookie doesn't exist, return blank.
+                    <br> Example: <code>[[_ga]]</code> 
+                </p> 
+        </details>
             
         </div>
 
-        <p class="description"><?php _e( 'If Google Analytics installed creates an Event there', 'click-to-chat-for-whatsapp' ); ?> - <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/google-analytics/"><?php _e( 'more info', 'click-to-chat-for-whatsapp' ); ?></a> </p>
         <p class="description"><?php _e( 'Create Event from Google Tag manager (GTM)' ); ?> - <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/create-event-from-google-tag-manager-using-datalayer-send-to-google-analytics/"><?php _e( 'dataLayer', 'click-to-chat-for-whatsapp' ); ?></a> </p>
         <br>
 
@@ -348,7 +363,7 @@ class HT_CTC_Admin_Other_Settings {
         <?php
 
         /**
-         * Facebook Pixel
+         * Meta Pixel
          * updated: 3.31 (able to change event name, type, edit/add params)
          */
 
@@ -358,15 +373,16 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible col_pixel coll_active" data-coll_active="col_pixel" id="col_pixel">
         <li class="">
         <div class="collapsible-header">
-            <span><?php _e( 'Pixel', 'click-to-chat-for-whatsapp' ); ?></span>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span><?php _e( 'Meta Pixel', 'click-to-chat-for-whatsapp' ); ?></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
-            
+        <p class="description" style="margin-bottom: 15px;"><?php _e( 'If Meta Pixel installed creates an Event there', 'click-to-chat-for-whatsapp' ); ?> - <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/facebook-pixel/"><?php _e( 'more info', 'click-to-chat-for-whatsapp' ); ?></a> </p>
+ 
         <p>
             <label>
                 <input name="<?= $dbrow; ?>[fb_pixel]" type="checkbox" value="1" <?php checked( $fb_pixel_checkbox, 1 ); ?> id="fb_pixel" />
-                <span><?php _e( 'Facebook Pixel', 'click-to-chat-for-whatsapp' ); ?></span>
+                <span><?php _e( 'Meta Pixel', 'click-to-chat-for-whatsapp' ); ?></span>
             </label>
         </p>
         <?php
@@ -571,10 +587,21 @@ class HT_CTC_Admin_Other_Settings {
 
 
             <p class="description" style="margin:0px 10px;">Variables: {title}, {url}, {number} replace page title, url, and number that are assigned to the widget.</p>
+
+            <details style="margin:7px 10px;">
+                <summary>PRO: Get Values from Cookies [[ ]] and URL Parameters [ ]</summary>
+                <p class="description" style="margin:8px 10px 0px 10px;">
+                    <strong>Fetch URL Parameter Values:</strong> To retrieve values from URL parameters, enclose the parameter name in a single square bracket <code>[]</code>. If the parameter doesn't exist, return blank. <br>
+                    Example: <code>[gclid]</code>, <code>[utm_source]</code> 
+                    <br>
+                    <strong>Fetch Cookie Values:</strong> To retrieve values from cookies, enclose the cookie name in double square brackets <code>[[]]</code>. If the cookie doesn't exist, return blank.
+                    <br> Example: <code>[[_ga]]</code> 
+                </p> 
+        </details>
+
         </div>
 
 
-        <p class="description"><?php _e( 'If Facebook Pixel installed creates an Event there', 'click-to-chat-for-whatsapp' ); ?> - <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/facebook-pixel/"><?php _e( 'more info', 'click-to-chat-for-whatsapp' ); ?></a> </p>
         <br>
 
         </div>
@@ -589,7 +616,7 @@ class HT_CTC_Admin_Other_Settings {
         <li class="">
         <div class="collapsible-header">
             <span><?php _e( 'Google Ads Conversion', 'click-to-chat-for-whatsapp' ); ?></span>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
 
@@ -684,7 +711,7 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible ht_ctc_webhooks" data-collapsible="accordion" id="ht_ctc_webhooks">
         <li class="">
         <div class="collapsible-header"><?php _e( 'Webhooks', 'click-to-chat-for-whatsapp' ); ?>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
         
@@ -696,7 +723,7 @@ class HT_CTC_Admin_Other_Settings {
             <div class="input-field col s12">
                 <input name="<?= $dbrow; ?>[hook_url]" value="<?= $hook_url ?>" id="hook_url" type="text" class="input-margin">
                 <label for="hook_url"><?php _e( 'Webhook URL', 'click-to-chat-for-whatsapp' ); ?></label>
-                <p class="description"><?php _e( 'Calls this webhook url after user clicks on WhatsApp Icon/Button', 'click-to-chat-for-whatsapp' ); ?></p>
+                <p class="description"><?php _e( 'Clicking on the WhatsApp widget triggers this Webhook URL', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
         </div>
 
@@ -751,20 +778,62 @@ class HT_CTC_Admin_Other_Settings {
             ><?php _e( "Add Value", "click-to-chat-for-whatsapp" ); ?></span>
             
         </div>
+        <p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/pricing/">PRO</a>: Dynamic Variables - {number}, {url}, {time}, {title} </p>
+        <!-- <p class="description">{number}: Number that is assigned to the widget</p> -->
+        <details style="margin:7px 0px;">
+        <summary>PRO: Get Values from Cookies [[ ]] and URL Parameters [ ]</summary>
+                <p class="description" style="margin:8px 10px 0px 10px;">
+                    <strong>Fetch URL Parameter Values:</strong> To retrieve values from URL parameters, enclose the parameter name in a single square bracket <code>[]</code>. If the parameter doesn't exist, return blank. <br>
+                    Example: <code>[gclid]</code>, <code>[utm_source]</code> 
+                    <br>
+                    <strong>Fetch Cookie Values:</strong> To retrieve values from cookies, enclose the cookie name in double square brackets <code>[[]]</code>. If the cookie doesn't exist, return blank.
+                    <br> Example: <code>[[_ga]]</code> 
+                </p> 
+        </details>
+        <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/webhooks/#pro">Webhooks</a>
+        </div>
+        </li>
+        </ul>
         <?php
-        if ( ! defined( 'HT_CTC_PRO_VERSION' ) ) {
-            ?>
-            <p class="description">Webhook Dynamic Variables - {number}, {url}, {time} - <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/webhooks/#pro">PRO</a></p>
-            <?php
+    }
+
+    // custom css
+    function ht_ctc_custom_css_cb() {
+
+        $options = get_option('ht_ctc_code_blocks');
+        $dbrow = 'ht_ctc_code_blocks';
+
+        $custom_css = ( isset( $options['custom_css']) ) ? esc_attr( $options['custom_css'] ) : '';
+
+        if ( !empty($custom_css) ) {
+            // $custom_css = stripslashes($custom_css);
+            $allowed_html = wp_kses_allowed_html( 'post' );
+		    $custom_css = wp_kses($custom_css, $allowed_html);
         }
+
         ?>
-       
+        <ul class="collapsible ht_ctc_custom_css" data-collapsible="accordion" id="ht_ctc_custom_css">
+        <li class="">
+        <div class="collapsible-header"><?php _e( 'Custom CSS', 'click-to-chat-for-whatsapp' ); ?>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
+        </div>
+        <div class="collapsible-body">
+
+        <p class="description">Customize the Click to Chat plugin widget by adding custom <a target="_blank" href="https://holithemes.com/plugins/click-to-chat/custom-css/">CSS Code</a></p>
+
+        <!-- Custom CSS -->
+        <div class="row">
+            <div class="input-field col s12">
+                <textarea name="<?= $dbrow; ?>[custom_css]" id="custom_css" class=""  placeholder="Custom CSS" style="padding:12px; height:160px;" ><?= $custom_css ?></textarea>
+            </div>
+        </div>
 
         </div>
         </li>
         </ul>
         <?php
     }
+    
 
     // animations
     function ht_ctc_animations_cb() {
@@ -810,7 +879,7 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible ht_ctc_animations" data-collapsible="accordion" id="ht_ctc_animations">
         <li class="">
         <div class="collapsible-header"><?php _e( 'Animations', 'click-to-chat-for-whatsapp' ); ?>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
 
@@ -905,7 +974,7 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible ht_ctc_notification" data-collapsible="accordion" id="ht_ctc_notification" style="margin-top: 2rem;">
         <li class="">
         <div class="collapsible-header"><?php _e( 'Notification Badge', 'click-to-chat-for-whatsapp' ); ?>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
         <p class="description" style="margin-bottom:25px;"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/notification-badge/"><?php _e( 'Notification Badge', 'click-to-chat-for-whatsapp' ); ?></a></p>
@@ -985,7 +1054,7 @@ class HT_CTC_Admin_Other_Settings {
             if ( ('' !== $greetings_template || 'no' !== $greetings_template) && 'open' == $g_init) {
                 $greetings_page_url = admin_url( 'admin.php?page=click-to-chat-greetings' );
                 ?>
-                <p class="description" style="color:#ff4c4c;">If the <a href="<?= $greetings_page_url . '#g_init:~:text=initial%20stage' ?>" target="_blank">Greetings dialog initial stage is open</a>, the notification badge maynot be displayed.</p>
+                <p class="description" style="color:#ff4c4c;">If the <a href="<?= $greetings_page_url . '#g_init:~:text=initial%20stage' ?>" target="_blank">Greetings dialog initial stage is open</a>, the notification badge cannot be displayed.</p>
                 <?php
             }
             ?>
@@ -1023,7 +1092,7 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible ht_ctc_other_settings" data-collapsible="accordion" id="ht_ctc_othersettings">
         <li class="">
         <div class="collapsible-header">Advanced Settings
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
 
@@ -1099,7 +1168,7 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible ht_ctc_enable_share_group" data-collapsible="accordion" id="ht_ctc_enable_share_group">
         <li <?= $li_active_gr_sh; ?>>
         <div class="collapsible-header"><?php _e( 'Group, Share features', 'click-to-chat-for-whatsapp' ); ?>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
         
@@ -1173,7 +1242,7 @@ class HT_CTC_Admin_Other_Settings {
         <ul class="collapsible ht_ctc_debug" data-collapsible="accordion" id="ht_ctc_debug">
         <li>
         <div class="collapsible-header"><?php _e( 'Debug, Troubleshoot, ..', 'click-to-chat-for-whatsapp' ); ?>
-            <span class="dashicons dashicons-arrow-down-alt2"></span>
+            <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
         <?php
@@ -1207,16 +1276,16 @@ class HT_CTC_Admin_Other_Settings {
             <?php
         }
 
+        // enable debug mode checkbox
         $debug_mode = ( isset( $options['debug_mode']) ) ? esc_attr( $options['debug_mode'] ) : '';
         $chat_load_hook = ( isset( $options['chat_load_hook']) ) ? esc_attr( $options['chat_load_hook'] ) : '';
 
-        // debug mode 
         if ( isset( $options['debug_mode'] ) || (isset($_GET) && isset($_GET['debug'])) ) {
             ?>
             <p>
                 <label>
                     <input name="ht_ctc_othersettings[debug_mode]" type="checkbox" value="1" <?php checked( $debug_mode, 1 ); ?> id="debug_mode"   />
-                    <span><?php _e( 'Debug mode', 'click-to-chat-for-whatsapp' ); ?></span>
+                    <span><?php _e( 'Debug/Dev mode', 'click-to-chat-for-whatsapp' ); ?></span>
                 </label>
             </p>
             <?php
@@ -1226,7 +1295,6 @@ class HT_CTC_Admin_Other_Settings {
 
         <p class="description">
             <ol style="list-style-type: disc;">
-
                 <li>Basic Troubleshoot
                     <ol>
                         <ul>Clear Cache: Cache plugins, Server side, CDN cache (if available)</ul>
@@ -1237,11 +1305,6 @@ class HT_CTC_Admin_Other_Settings {
                 <li>
                     <ul><p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/faq"><?php _e( 'FAQ', 'click-to-chat-for-whatsapp' ); ?> (<?php _e( 'Frequently Asked Questions', 'click-to-chat-for-whatsapp' ); ?>)</a></p></ul>
                 </li>
-            
-                <!-- <li><?php _e( 'If any issue? Please, contact us', 'click-to-chat-for-whatsapp' ); ?> 
-                    <ul><?php _e( 'Chat', 'click-to-chat-for-whatsapp' ); ?>: <a target="_blank" href="https://api.whatsapp.com/send?phone=919494429789&text=Hi%20HoliThemes,%20I%20have%20a%20question"><?php _e( 'WhatsApp', 'click-to-chat-for-whatsapp' ); ?></a></ul>
-                    <ul><?php _e( 'Mail', 'click-to-chat-for-whatsapp' ); ?>: <a href="mailto:ctc@holithemes.com">ctc@holithemes.com</a> </ul>
-                </li> -->
             </ol>
         </p>
         <!-- <p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/link/">Basic Troubleshooting</a></p> -->
@@ -1333,6 +1396,10 @@ class HT_CTC_Admin_Other_Settings {
             wp_die( 'not allowed to modify - please contact admin ' );
         }
 
+        // to sanitize the input. custom css, ..
+        include_once HT_CTC_PLUGIN_DIR .'new/admin/admin_commons/ht-ctc-admin-formatting.php';
+
+
         $new_input = array();
 
         foreach ($input as $key => $value) {
@@ -1344,17 +1411,24 @@ class HT_CTC_Admin_Other_Settings {
                     $new_input[$key] = map_deep( $input[$key], 'sanitize_text_field' );
                 }
             } else {
+                
                 if ( 'placeholder' == $key ) {
                     if ( function_exists('sanitize_textarea_field') ) {
                         $new_input[$key] = sanitize_textarea_field( $input[$key] );
                     } else {
                         $new_input[$key] = sanitize_text_field( $input[$key] );
                     }
-                } elseif ( 'hook_v' == $key ) {
-                    // todo:l hook_v might covers at array itself
-                    $new_input[$key] = array_map( 'sanitize_text_field', $input[$key] );
-                } elseif ( isset( $input[$key] ) ) {
-                    $new_input[$key] = sanitize_text_field( $input[$key] );
+                } else if ( 'custom_css' == $key ) {
+                    if ( function_exists('ht_ctc_sanitize_custom_css_code') ) {
+                        $new_input[$key] = ht_ctc_sanitize_custom_css_code( $input[$key] );
+                    }
+                } else if ( isset( $input[$key] ) ) {
+                    // $new_input[$key] = sanitize_text_field( $input[$key] );
+                    if ( function_exists('sanitize_textarea_field') ) {
+                        $new_input[$key] = sanitize_textarea_field( $input[$key] );
+                    } else {
+                        $new_input[$key] = sanitize_text_field( $input[$key] );
+                    }
                 }
             }
 

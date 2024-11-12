@@ -75,12 +75,6 @@ class HT_CTC_Admin_Others {
             include_once HT_CTC_PLUGIN_DIR . '/new/admin/db/class-ht-ctc-db2.php';
         }
 
-        // if need to run the updater backup
-        $chat = get_option('ht_ctc_chat_options');
-        if ( !isset($chat['display_mobile']) ) {
-            include_once HT_CTC_PLUGIN_DIR . '/new/admin/db/class-ht-ctc-update-db-backup.php';
-        }
-
     }
 
     /**
@@ -110,6 +104,8 @@ class HT_CTC_Admin_Others {
         $ht_ctc_chat_options = get_option('ht_ctc_chat_options');
         $ht_ctc_notices = get_option('ht_ctc_notices');
         $ht_ctc_pro_plugin_details = get_option('ht_ctc_pro_plugin_details');
+
+        $load_pro_notice_scripts = 'no';
 
         if ( isset( $ht_ctc_chat_options['number'] ) ) {
             if ( '' == $ht_ctc_chat_options['number'] ) {
@@ -147,30 +143,39 @@ class HT_CTC_Admin_Others {
          * 
          * not closed/dismissed the pro notice
          * not yet installed once.
-         * after 1 week of first install..
+         * after 5 days of first install..
          */
-        if ( !isset($ht_ctc_notices['pro_banner']) ) {
+        // display pro banner only if pro plugin is not yet installed once
+        if ( !isset($ht_ctc_pro_plugin_details['version']) ) {
 
-            // display pro banner only if pro plugin is not yet installed once
-            if ( !isset($ht_ctc_pro_plugin_details['version']) ) {
+            if ( !isset($ht_ctc_notices['pro_banner']) ) {
 
-                $time = time();
-                // 1 week
-                $wait_time = (7*24*60*60);
+                    $time = time();
+                    
+                    // 5 days
+                    $wait_time = (5*24*60*60);
 
-                $ht_ctc_plugin_details = get_option('ht_ctc_plugin_details');
-                $first_install_time = (isset($ht_ctc_plugin_details['first_install_time'])) ? esc_attr($ht_ctc_plugin_details['first_install_time']) : 1;
+                    $ht_ctc_plugin_details = get_option('ht_ctc_plugin_details');
+                    $first_install_time = (isset($ht_ctc_plugin_details['first_install_time'])) ? esc_attr($ht_ctc_plugin_details['first_install_time']) : 1;
 
-                $diff_time = $time - $first_install_time;
+                    $diff_time = $time - $first_install_time;
 
-                if ( $diff_time > $wait_time ) {
-                    add_action('admin_notices', array( $this, 'pro_notice') );
-                    add_action('admin_footer', array( $this, 'admin_pro_notice_scripts') );
-                }
+                    if ( $diff_time > $wait_time ) {
+                        add_action('admin_notices', array( $this, 'pro_notice') );
+                        $load_pro_notice_scripts = 'yes';
+                    }
+
 
             }
 
+            
+            // load pro notice scripts
+            if ( 'yes' == $load_pro_notice_scripts ) {
+                add_action('admin_footer', array( $this, 'admin_pro_notice_scripts') );
+            }
+
         }
+
 
         // add_action('admin_notices', array( $this, 'pro_notice') );
         // add_action('admin_footer', array( $this, 'admin_pro_notice_scripts') );
@@ -233,21 +238,28 @@ class HT_CTC_Admin_Others {
         <?php
     }
 
+    /**
+     * pro notice
+     */
     function pro_notice() {
         ?>
         <div class="notice notice-info is-dismissible ht-ctc-notice-pro-banner" data-db="pro_banner" style="display:flex; flex-direction:column; padding:14px; border-radius:5px;">
             <p style="margin:0; font-size:1.4rem; color:#1d2327; font-weight:600;">Click to Chat - PRO</p>
             <p style="margin:0 0 2px;">
-                Random Number, <strong>Form filling</strong>, <strong>Multi Agent</strong>, Webhooks, Business hours, Display based on time range, days in a week, time dealy, scroll delay, login status and much more.
+              <p class="description">Form Filling, Multi-Agent, Random Number, Webhook Integration, Google Ads Conversion Tracking.</p>
+              <p class="description">Customize chat display based on visitor's country, business hours (schedule), time delay, scroll behavior, login status, and more.</p>
             </p>
+                <!-- WooCommerce integration -->
             <p>
-                <a class="button button-primary" style="padding:2px 15px;" href="https://holithemes.com/plugins/click-to-chat/pricing/" target="_blank">Buy Now</a>
-                <br>
-                <a class="button-dismiss" style="text-decoration: none;" href="#">Dismiss</a>
+            <a class="button button-primary" style="padding:2px 15px;" href="https://holithemes.com/plugins/click-to-chat/pricing/" target="_blank">Get PRO Now</a>
+            <br>
+            <a class="button-dismiss" style="text-decoration: none; margin: 0 2px;" href="#">Dismiss</a>
             </p>
         </div>
         <?php
     }
+
+
 
     function admin_pro_notice_scripts() {
         ?>
@@ -275,7 +287,7 @@ class HT_CTC_Admin_Others {
                                 e.preventDefault();
 
                                 var element = e.target.closest('.is-dismissible');
-                                var db = (element.hasAttribute('data-db')) ? element.getAttribute('data-db') : '';
+                                var db = (element.hasAttribute('data-db')) ? element.getAttribute('data-db') : 'fallback';
 
                                 const http = new XMLHttpRequest();
                                 http.open('POST', ajaxurl, true);
@@ -310,6 +322,7 @@ class HT_CTC_Admin_Others {
 
         // map_deep may not required. instead call post of db directly and sanitize.
         $post_data = ($_POST) ? map_deep( $_POST, 'sanitize_text_field' ) : '';
+
         $db_key = (isset($post_data['db'])) ? esc_attr( $post_data['db'] ) : '';
 
         // update/add at db..
@@ -325,9 +338,21 @@ class HT_CTC_Admin_Others {
 
         // update to latest values
         $update_values['version'] = HT_CTC_VERSION;
+
+        // db_key santized. but to avoid unwanted values to save in db.
+        $db_key_values = [
+            'pro_banner',
+            'pro_banner_country'
+        ];
+
         // add data ..
-        if ('' !== $db_key) {
+        if ('' !== $db_key && in_array($db_key, $db_key_values) ) {
+
             $update_values[$db_key] = $time;
+
+            // @since 4.3. key with current version
+            $db_key_version = "{$db_key}_version";
+            $update_values[$db_key_version] = HT_CTC_VERSION;
         }
         update_option( 'ht_ctc_notices', $update_values );
 
