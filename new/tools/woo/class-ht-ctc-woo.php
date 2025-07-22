@@ -167,7 +167,7 @@ class HT_CTC_WOO_Pages {
 
         if ( is_file( $path ) ) {
             ?>
-            <div class="<?= $class_names ?>" style="<?= $css ?>" data-pre_filled="<?= $pre_filled ?>" data-dt="<?= $woo_shop_block_type ?>">
+            <div class="<?php echo $class_names ?>" style="<?php echo $css ?>" data-pre_filled="<?php echo $pre_filled ?>" data-dt="<?php echo $woo_shop_block_type ?>">
                 <?php include $path; ?>
             </div>
             <?php
@@ -189,13 +189,27 @@ class HT_CTC_WOO_Pages {
 
     /**
      * woo places - add styles..
+     * 
+     * woo-single-styles/woo-style- .php .. specific to the single product pages.
+     * 
      */
     function add_styles() {
         
         $woo_options = get_option('ht_ctc_woo_options');
         $chat = get_option('ht_ctc_chat_options');
         $page_id = get_the_ID();
-        $ht_ctc_pagelevel = get_post_meta( $page_id, 'ht_ctc_pagelevel', true );
+        $othersettings = get_option('ht_ctc_othersettings');
+
+
+        // page level
+        $ht_ctc_pagelevel = [];
+
+        // is set page_level_settings disabled
+        if ( ! isset($othersettings['disable_page_level_settings']) ) {
+            // get post meta with ht_ctc_pagelevel key
+            $ht_ctc_pagelevel = get_post_meta( $page_id, 'ht_ctc_pagelevel', true );
+        }
+
 
         $type = 'chat';
         $calling_from = 'woo_page';
@@ -287,11 +301,12 @@ class HT_CTC_WOO_Pages {
             $css .= "display: $woo_single_block_type;";
         }
 
+        // woo-single-styles/woo-style- .php .. specific to the single product pages.
         $path = plugin_dir_path( HT_CTC_PLUGIN_FILE ) . 'new/tools/woo/woo-single-styles/woo-style-' . $style. '.php';
 
         if ( is_file( $path ) ) {
             ?>
-            <div class="<?= $class_names ?>" style="<?= $css ?>" data-dt="<?= $woo_single_block_type ?>">
+            <div class="<?php echo $class_names ?>" style="<?php echo $css ?>" data-dt="<?php echo $woo_single_block_type ?>">
                 <?php include $path; ?>
             </div>
             <?php
@@ -307,27 +322,45 @@ class HT_CTC_WOO_Pages {
         // $chat = get_option('ht_ctc_chat_options');
 
         // if woocommerce single product page
-        if ( function_exists( 'is_product' ) && function_exists( 'wc_get_product' )) {
+        if ( function_exists( 'is_product' ) && function_exists( 'wc_get_product' ) ) {
             if ( is_product() ) {
-                
+
                 $name = '';
                 $price = '';
                 $regular_price = '';
                 $sku = '';
-                
+                $price_formatted = '';
+
                 $product = wc_get_product();
 
-                if ( is_object($product) && method_exists($product, 'get_name') ) {
-                    $name = $product->get_name();
+                if ( is_object( $product ) && method_exists( $product, 'get_name' ) ) {
+                    $name = esc_attr( $product->get_name() );
                     // $title = $product->get_title();
-                    $price = $product->get_price();
-                    $regular_price = $product->get_regular_price();
-                    $sku = $product->get_sku();
+                    $price = esc_attr( $product->get_price() );
+                    $regular_price = esc_attr( $product->get_regular_price() );
+                    $sku = esc_attr( $product->get_sku() );
+
+                    if ( $price !== '' && $price !== null ) {
+                        if ( function_exists( 'wc_price' ) ) {
+                            $price_formatted = html_entity_decode( strip_tags( wc_price( $price ) ) );
+                            $price_formatted = esc_attr( $price_formatted );
+                        } else {
+                            $price_formatted = esc_attr( $price );
+                        }
+                    } else {
+                        $price_formatted = ''; // Keep output blank if price is not set
+                    }
                 }
 
                 $page_id = get_the_ID();
-                $ht_ctc_pagelevel = get_post_meta( $page_id, 'ht_ctc_pagelevel', true );
 
+                // page level
+                $ht_ctc_pagelevel = [];
+
+                // is set page_level_settings disabled
+                if ( ! isset($othersettings['disable_page_level_settings']) ) {
+                    $ht_ctc_pagelevel = get_post_meta( $page_id, 'ht_ctc_pagelevel', true );
+                }
 
                 // pre-filled
                 if ( isset( $woo_options['woo_pre_filled'] ) && '' !== $woo_options['woo_pre_filled'] ) {
@@ -336,26 +369,25 @@ class HT_CTC_WOO_Pages {
                 }
 
                 // page level settings - woo 
-                if ( isset($ht_ctc_pagelevel['pre_filled']) ) {
-                    $ht_ctc_chat['pre_filled'] = esc_attr($ht_ctc_pagelevel['pre_filled']);
+                if ( isset( $ht_ctc_pagelevel['pre_filled'] ) ) {
+                    $ht_ctc_chat['pre_filled'] = esc_attr( $ht_ctc_pagelevel['pre_filled'] );
                 }
 
                 // variables works in default pre_filled also for woo pages.
-                $ht_ctc_chat['pre_filled'] = str_replace( array('{product}', '{price}', '{regular_price}', '{sku}' ),  array( $name, $price, $regular_price, $sku ), $ht_ctc_chat['pre_filled'] );
+                $ht_ctc_chat['pre_filled'] = str_replace( array('{product}', '{{price}}', '{price}', '{regular_price}', '{sku}' ),  array( $name, $price_formatted, $price, $regular_price, $sku ), $ht_ctc_chat['pre_filled'] );
 
                 // call to action
                 if ( isset( $woo_options['woo_call_to_action'] ) && '' !== $woo_options['woo_call_to_action'] ) {
                     $ht_ctc_chat['call_to_action'] = esc_attr( $woo_options['woo_call_to_action'] );
                     $ht_ctc_chat['call_to_action'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['call_to_action'], 'Click to Chat for WhatsApp', 'woo_call_to_action' );
                 }
-                
+
                 // page level settings - woo 
-                if ( isset($ht_ctc_pagelevel['call_to_action']) ) {
-                    $ht_ctc_chat['call_to_action'] = esc_attr($ht_ctc_pagelevel['call_to_action']);
+                if ( isset( $ht_ctc_pagelevel['call_to_action'] ) ) {
+                    $ht_ctc_chat['call_to_action'] = esc_attr( $ht_ctc_pagelevel['call_to_action'] );
                 }
 
-                $ht_ctc_chat['call_to_action'] = str_replace( array('{product}', '{price}', '{regular_price}', '{sku}' ),  array( $name, $price, $regular_price, $sku ), $ht_ctc_chat['call_to_action'] );
-
+                $ht_ctc_chat['call_to_action'] = str_replace( array('{product}', '{{price}}', '{price}', '{regular_price}', '{sku}' ), array( $name, $price_formatted, $price, $regular_price, $sku ), $ht_ctc_chat['call_to_action'] );
             }
         }
 

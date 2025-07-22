@@ -1,4 +1,4 @@
-.ht_ctc_chat_greetings_box *:not(ul):not(ol):not(.ht_ctc_default):not(.ht_ctc_defaults *):not(.iti *) {
+.ht_ctc_chat_greetings_box *:not(ul):not(ol):not(.ht_ctc_default):not(.ht_ctc_defaults *) {
     padding: 0px;
     margin: 0px;
     box-sizing: border-box;
@@ -10,6 +10,43 @@
     margin-bottom: 0px;
 }
 
+/* Backdrop */
+/* element auto creates from js file */
+.ht_ctc_modal_backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    /* background: rgba(0, 0, 0, 0.4); */
+    z-index: 9;
+    backdrop-filter: blur(1px);
+    /* backdrop-filter: blur(2px); */
+    /* transition: opacity 2s ease; */
+    animation: fadeIn 0.2s ease;
+}
+
+.ht_ctc_chat_greetings_box_layout {
+    clear: both;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Scroll Lock */
+/* body.ht_ctc_modal_open {
+    overflow: hidden;
+} */
+
 .ctc_g_content,
 .ctc_g_sentbutton,
 .ctc_g_bottom {
@@ -20,7 +57,6 @@
     max-height: calc(80vh - 140px);
     overflow-y: auto;
 }
-
 
 .greetings_header_image img {
     object-fit: cover;
@@ -47,7 +83,6 @@
 /* Desktop like: above 420 */
 @media only screen and (min-width: 420px) {}
 
-
 /* for mobile */
 @media only screen and (max-width: 420px) {
 
@@ -71,7 +106,6 @@
         float: right !important;
     }
 
-
     /* call to action */
     .ctc_side_positions .ctc_m_cta_order_0 {
         order: 0 !important;
@@ -81,7 +115,6 @@
         order: 1 !important;
     }
 
-    
     .ht_ctc_greetings.ctc_m_full_width {
         position: fixed !important;
         bottom: 0px !important;
@@ -99,11 +132,10 @@
         max-width: 85% !important;
     }
 
-    /* fix: animation and greetings in mobile devices not working properly.  clear animation-fill-mode for ..ht_ctc_animation only if child have .ht_ctc_greetings */
+    /* fix: animation and greetings in mobile devices not working properly.  clear animation-fill-mode for .ht_ctc_animation only if child have .ht_ctc_greetings */
     .ht_ctc_animation:has(.ht_ctc_greetings) {
         animation-fill-mode: none !important;
     }
-    
 }
 
 /* above 900 */
@@ -116,5 +148,4 @@
     .ctc_g_content::-webkit-scrollbar-thumb {
         background: #a5a5a5;
     }
-
 }

@@ -42,7 +42,7 @@ class HT_CTC_Admin_Customize_Styles {
 
             <?php settings_errors(); ?>
 
-            <div class="row">
+            <div class="row" style="display:flex; flex-wrap:wrap;">
                 <div class="col s12 m12 xl8 options">
                     <form action="options.php" method="post" class="">
                         <?php settings_fields( 'ht_ctc_cs_page_settings_fields' ); ?>
@@ -50,8 +50,8 @@ class HT_CTC_Admin_Customize_Styles {
                         <?php submit_button() ?>
                     </form>
                 </div>
-                <!-- <div class="col s12 m12 xl6 ht-ctc-admin-sidebar">
-                </div> -->
+                <div class="col s12 m12 xl4 ht-ctc-admin-sidebar">
+                </div>
             </div>
 
         </div>
@@ -212,13 +212,13 @@ class HT_CTC_Admin_Customize_Styles {
 
         ?>
         <!-- not make empty table -->
-        <input name="<?= $dbrow; ?>[count]" value="<?= $count; ?>" type="hidden" class="hide" >
+        <input name="<?php echo $dbrow; ?>[count]" value="<?php echo $count; ?>" type="hidden" class="hide" >
 
         <!-- display all styles -->
-        <div class="display_all_styles_checkbox <?= $hide_checkbox ?>">
+        <div class="display_all_styles_checkbox <?php echo $hide_checkbox ?>">
             <p>
-                <label>
-                    <input name="<?= $dbrow; ?>[display_allstyles]" type="checkbox" value="1" <?php checked( $display_allstyles, 1 ); ?> id="display_allstyles" />
+                <label class="ctc_checkbox_label">
+                    <input name="<?php echo $dbrow; ?>[display_allstyles]" type="checkbox" value="1" <?php checked( $display_allstyles, 1 ); ?> id="display_allstyles" />
                     <span><?php _e( 'Display all Styles', 'click-to-chat-for-whatsapp' ); ?></span>
                 </label>
                 <p class="display_allstyles_description description" style="display: none;">&emsp;&emsp;Save Changes</p>
@@ -242,6 +242,11 @@ class HT_CTC_Admin_Customize_Styles {
         $s1_m_fullwidth_checkbox = ( isset( $options['s1_m_fullwidth']) ) ? esc_attr( $options['s1_m_fullwidth'] ) : '';
         $s1_add_icon_checkbox = ( isset( $options['s1_add_icon']) ) ? esc_attr( $options['s1_add_icon'] ) : '';
 
+        $s1_m_fullwidth_css = "";
+        if ("1" !== $s1_m_fullwidth_checkbox) {
+            $s1_m_fullwidth_css = "display:none;";
+        }
+
         ?>
         <ul class="collapsible ht_ctc_customize_style ht_ctc_s1" data-collapsible="accordion" data-style='1'>
         <li>
@@ -259,7 +264,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[s1_text_color]" value="<?= $s1_text_color; ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_1 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[s1_text_color]" value="<?php echo $s1_text_color; ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_1 .ctc_cta'>
             </div>
         </div>
 
@@ -269,7 +274,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[s1_bg_color]" value="<?= $s1_bg_color; ?>" type="text" data-update-type='background-color' data-update-selector='.ctc_s_1'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[s1_bg_color]" value="<?php echo $s1_bg_color; ?>" type="text" data-update-type='background-color' data-update-selector='.ctc_s_1'>
             </div>
         </div>
 
@@ -281,7 +286,7 @@ class HT_CTC_Admin_Customize_Styles {
             <div class="input-field col s6">
                 <p>
                     <label>
-                        <input name="<?= $dbrow; ?>[s1_add_icon]" type="checkbox" value="1" <?php checked( $s1_add_icon_checkbox, 1 ); ?> class="s1_add_icon ctc_no_demo" id="s1_add_icon"/>
+                        <input name="<?php echo $dbrow; ?>[s1_add_icon]" type="checkbox" value="1" <?php checked( $s1_add_icon_checkbox, 1 ); ?> class="s1_add_icon ctc_no_demo" id="s1_add_icon"/>
                         <span><?php _e( 'Add Icon', 'click-to-chat-for-whatsapp' ); ?></span>
                     </label>
                 </p>
@@ -294,7 +299,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[s1_icon_color]" value="<?= $s1_icon_color; ?>" type="text" data-default-color="#25D366" data-update-type='fill' data-update-selector='.ctc_s_1 svg path'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[s1_icon_color]" value="<?php echo $s1_icon_color; ?>" type="text" data-default-color="#25D366" data-update-type='fill' data-update-selector='.ctc_s_1 svg path'>
             </div>
         </div>
 
@@ -304,7 +309,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[s1_icon_size]" value="<?= $s1_icon_size ?>" id="s1_icon_size" type="text" class="s1_icon_size ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_1 svg'>
+                <input name="<?php echo $dbrow; ?>[s1_icon_size]" value="<?php echo $s1_icon_size ?>" id="s1_icon_size" type="text" class="s1_icon_size ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_1 svg'>
                 <label for="s1_icon_size"><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?> (e.g. 15px)</label>
             </div>
         </div>
@@ -314,35 +319,20 @@ class HT_CTC_Admin_Customize_Styles {
             <div class="col s6">
                 <p><?php _e( 'Full Width on Mobile', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
-            <div class="input-field col s6">
-                <?php
-                if ( isset( $options['s1_m_fullwidth'] ) ) {
-                    ?>
-                    <p>
-                        <label>
-                            <input name="<?= $dbrow; ?>[s1_m_fullwidth]" type="checkbox" class="ctc_no_demo" value="1" <?php checked( $options['s1_m_fullwidth'], 1 ); ?> id="s1_m_fullwidth" />
-                            <span><?php _e( 'Full Width on Mobile', 'click-to-chat-for-whatsapp' ); ?></span>
-                        </label>
-                    </p>
-                    <?php
-                } else {
-                ?>
+            <div class="input-field col s6 cs_m_fullwidth">
                 <p>
                     <label>
-                        <input name="<?= $dbrow; ?>[s1_m_fullwidth]" type="checkbox" class="ctc_no_demo" value="1" id="s1_m_fullwidth" />
+                        <input name="<?php echo $dbrow; ?>[s1_m_fullwidth]" type="checkbox" value="1" <?php checked( $s1_m_fullwidth_checkbox, 1 ); ?> class="ctc_no_demo" id="s1_m_fullwidth" />
                         <span><?php _e( 'Full Width on Mobile', 'click-to-chat-for-whatsapp' ); ?></span>
                     </label>
                 </p>
-                <?php
-                }
-                ?>
+
+                <p class="m_fullwidth_description description" style="<?php echo $s1_m_fullwidth_css ?>">
+                    Set position at <a href="<?php echo admin_url( 'admin.php?page=click-to-chat#position_to_place' ); ?>" target="_blank"> Click to Chat → Position to Place (Mobile)</a>
+                </p>
             </div>
-        </div>
 
-
-        <p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/style-1/"><?php _e( 'Style-1', 'click-to-chat-for-whatsapp' ); ?></a></p>
-        
-        </div>
+            <p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/style-1/"><?php _e( 'Style-1', 'click-to-chat-for-whatsapp' ); ?></a></p>
         </div>
         </li>
         </ul>
@@ -375,7 +365,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[s2_img_size]" value="<?= $s2_img_size ?>" id="s2_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_2 svg'>
+                <input name="<?php echo $dbrow; ?>[s2_img_size]" value="<?php echo $s2_img_size ?>" id="s2_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_2 svg'>
                 <label for="s2_img_size"><?php _e( 'Image Size', 'click-to-chat-for-whatsapp' ); ?> (e.g. 50px)</label>
             </div>
         </div>
@@ -389,7 +379,7 @@ class HT_CTC_Admin_Customize_Styles {
 
         ?>
 
-        <h5 style="display: inline-block;">Call to Action </h5>
+        <h5 style="display: flex;">Call to Action </h5>
         <hr>
         <!-- call to action - hover / show / hide -->
         <div class="row">
@@ -397,14 +387,14 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Display - Call to Action', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <select name="<?= $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_2 .ctc_cta'>
-                    <option value="hover" <?= $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
-                    <option value="show" <?= $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
-                    <option value="hide" <?= $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
+                <select name="<?php echo $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_2 .ctc_cta'>
+                    <option value="hover" <?php echo $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
+                    <option value="show" <?php echo $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
+                    <option value="hide" <?php echo $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
                     <?php
                     if ( 's7' == $style) {
                     ?>
-                    <option value="inside" <?= $select_cta_type == 'inside' ? 'SELECTED' : ''; ?> >Inside padding</option>
+                    <option value="inside" <?php echo $select_cta_type == 'inside' ? 'SELECTED' : ''; ?> >Inside padding</option>
                     <?php
                     }
                     ?>
@@ -418,7 +408,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Call to Action - Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?= $cta_textcolor ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_2 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?php echo $cta_textcolor ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_2 .ctc_cta'>
             </div>
         </div>
 
@@ -428,7 +418,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Call to Action - Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_bgcolor]" data-default-color="#25D366" value="<?= $cta_bgcolor ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_2 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_bgcolor]" data-default-color="#25D366" value="<?php echo $cta_bgcolor ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_2 .ctc_cta'>
             </div>
         </div>
 
@@ -438,7 +428,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Font Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[cta_font_size]" value="<?= $cta_font_size ?>" id="s2_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_2 .ctc_cta'>
+                <input name="<?php echo $dbrow; ?>[cta_font_size]" value="<?php echo $cta_font_size ?>" id="s2_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_2 .ctc_cta'>
                 <label for="s2_cta_font_size"><?php _e( 'Font Size (e.g. 15px)', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -489,13 +479,13 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s3[s3_img_size]" value="<?= $s3_img_size ?>" id="s3_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_3 svg'>
+                <input name="ht_ctc_s3[s3_img_size]" value="<?php echo $s3_img_size ?>" id="s3_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_3 svg'>
                 <label for="s3_img_size"><?php _e( 'Image Size (Default: 50px )', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
 
 
-        <h5 style="display: inline-block;">Call to Action </h5>
+        <h5 style="display: flex;">Call to Action </h5>
         <!-- call to action - hover / show / hide -->
         <hr>
         <div class="row">
@@ -503,14 +493,14 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Display - Call to Action', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <select name="<?= $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_3 .ctc_cta'>
-                    <option value="hover" <?= $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
-                    <option value="show" <?= $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
-                    <option value="hide" <?= $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
+                <select name="<?php echo $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_3 .ctc_cta'>
+                    <option value="hover" <?php echo $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
+                    <option value="show" <?php echo $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
+                    <option value="hide" <?php echo $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
                     <?php
                     if ( 's7' == $style) {
                     ?>
-                    <option value="inside" <?= $select_cta_type == 'inside' ? 'SELECTED' : ''; ?> >Inside padding</option>
+                    <option value="inside" <?php echo $select_cta_type == 'inside' ? 'SELECTED' : ''; ?> >Inside padding</option>
                     <?php
                     }
                     ?>
@@ -524,7 +514,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Call to Action - Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?= $cta_textcolor; ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_3 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?php echo $cta_textcolor; ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_3 .ctc_cta'>
             </div>
         </div>
 
@@ -534,7 +524,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Call to Action - Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_bgcolor]" data-default-color="#25D366" value="<?= $cta_bgcolor; ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_3 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_bgcolor]" data-default-color="#25D366" value="<?php echo $cta_bgcolor; ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_3 .ctc_cta'>
             </div>
         </div>
 
@@ -544,7 +534,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Font Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[cta_font_size]" value="<?= $cta_font_size; ?>" id="s3_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_3 .ctc_cta'>
+                <input name="<?php echo $dbrow; ?>[cta_font_size]" value="<?php echo $cta_font_size; ?>" id="s3_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_3 .ctc_cta'>
                 <label for="s3_cta_font_size"><?php _e( 'Font Size (e.g. 15px)', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -589,20 +579,19 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s3_1[s3_img_size]" value="<?= $s3_img_size; ?>" id="s3_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_3_1 svg'>
-                <label for="s3_img_size"><?php _e( 'Image Size (Default: 40px )', 'click-to-chat-for-whatsapp' ); ?></label>
+                <input name="ht_ctc_s3_1[s3_img_size]" value="<?php echo $s3_img_size; ?>" id="s3_1_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_3_1 svg'>
+                <label for="s3_1_img_size"><?php _e( 'Image Size (Default: 40px )', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
 
             
-        <!-- padding -->
-        <!-- todo:l pading size may need to update.. test at front end.. 1. i 32, p 16    2. i 36, p 16 or 15 -->
+      <!-- Padding -->
         <div class="row">
             <div class="col s6">
                 <p><?php _e( 'Padding', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s3_1[s3_padding]" value="<?= $s3_padding; ?>" id="s3_padding" type="text" class="ctc_oninput" data-update-type='padding' data-update-selector='.ctc_s_3_1 .ht_ctc_padding'>
+                <input name="ht_ctc_s3_1[s3_padding]" value="<?php echo $s3_padding; ?>" id="s3_padding" type="text" class="ctc_oninput" data-update-type='padding' data-update-selector='.ctc_s_3_1 .ht_ctc_padding'>
                 <label for="s3_padding"><?php _e( 'Padding (Default: 20px )', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -613,7 +602,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s3_1[s3_bg_color]" data-default-color="#25D366" value="<?= $s3_bg_color; ?>" id="s3_1_bg_color" type="text" data-update-type='background-color' data-update-selector='.ctc_s_3_1 .ht_ctc_padding'>
+                <input class="ht-ctc-color" name="ht_ctc_s3_1[s3_bg_color]" data-default-color="#25D366" value="<?php echo $s3_bg_color; ?>" id="s3_1_bg_color" type="text" data-update-type='background-color' data-update-selector='.ctc_s_3_1 .ht_ctc_padding'>
             </div>
         </div>
 
@@ -623,7 +612,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s3_1[s3_bg_color_hover]" data-default-color="#25D366" value="<?= $s3_bg_color_hover; ?>" id="s3_1_bg_color_hover" type="text">
+                <input class="ht-ctc-color" name="ht_ctc_s3_1[s3_bg_color_hover]" data-default-color="#25D366" value="<?php echo $s3_bg_color_hover; ?>" id="s3_1_bg_color_hover" type="text">
                 <p class="description"><?php _e( 'E.g. ', 'click-to-chat-for-whatsapp' ); ?> #25D366, #20b038</p>
             </div>
         </div>
@@ -636,7 +625,7 @@ class HT_CTC_Admin_Customize_Styles {
         if ( isset( $options['s3_box_shadow'] ) ) {
         ?>
         <p>
-            <label>
+            <label class="ctc_checkbox_label">
                 <input name="ht_ctc_s3_1[s3_box_shadow]" type="checkbox" value="1" <?php checked( $options['s3_box_shadow'], 1 ); ?> id="s3_box_shadow" class=""/>
                 <span><?php _e( 'Shadow', 'click-to-chat-for-whatsapp' ); ?></span>
             </label>
@@ -692,7 +681,7 @@ class HT_CTC_Admin_Customize_Styles {
 
         ?>
 
-        <h5 style="display: inline-block;">Call to Action </h5>
+        <h5 style="display: flex;">Call to Action </h5>
         <hr>
         <!-- call to action - hover / show / hide -->
         <div class="row">
@@ -700,14 +689,14 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Display - Call to Action', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <select name="<?= $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_3_1 .ctc_cta'>
-                    <option value="hover" <?= $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
-                    <option value="show" <?= $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
-                    <option value="hide" <?= $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
+                <select name="<?php echo $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_3_1 .ctc_cta'>
+                    <option value="hover" <?php echo $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
+                    <option value="show" <?php echo $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
+                    <option value="hide" <?php echo $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
                     <?php
                     if ( 's7' == $style) {
                     ?>
-                    <option value="inside" <?= $select_cta_type == 'inside' ? 'SELECTED' : ''; ?> >Inside padding</option>
+                    <option value="inside" <?php echo $select_cta_type == 'inside' ? 'SELECTED' : ''; ?> >Inside padding</option>
                     <?php
                     }
                     ?>
@@ -721,7 +710,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Call to Action - Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?= $cta_textcolor ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_3_1 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?php echo $cta_textcolor ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_3_1 .ctc_cta'>
             </div>
         </div>
 
@@ -731,7 +720,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Call to Action - Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_bgcolor]" data-default-color="#25D366" value="<?= $cta_bgcolor ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_3_1 .ctc_cta'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_bgcolor]" data-default-color="#25D366" value="<?php echo $cta_bgcolor ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_3_1 .ctc_cta'>
             </div>
         </div>
 
@@ -741,7 +730,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Font Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[cta_font_size]" value="<?= $cta_font_size ?>" id="s3_1_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_3_1 .ctc_cta'>
+                <input name="<?php echo $dbrow; ?>[cta_font_size]" value="<?php echo $cta_font_size ?>" id="s3_1_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_3_1 .ctc_cta'>
                 <label for="s3_1_cta_font_size"><?php _e( 'Font Size (e.g. 15px)', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -780,7 +769,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s4[s4_text_color]" data-default-color="#7f7d7d" value="<?= $s4_text_color ?>" id="s4_text_color" type="text" data-update-type='color' data-update-selector='.ctc_s_4'>
+                <input class="ht-ctc-color" name="ht_ctc_s4[s4_text_color]" data-default-color="#7f7d7d" value="<?php echo $s4_text_color ?>" id="s4_text_color" type="text" data-update-type='color' data-update-selector='.ctc_s_4'>
             </div>
         </div>
 
@@ -790,7 +779,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s4_bg_color" class="ht-ctc-color" data-default-color="#e4e4e4" name="ht_ctc_s4[s4_bg_color]" value="<?= $s4_bg_color ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_4'>
+                <input id="s4_bg_color" class="ht-ctc-color" data-default-color="#e4e4e4" name="ht_ctc_s4[s4_bg_color]" value="<?php echo $s4_bg_color ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_4'>
             </div>
         </div>
 
@@ -801,8 +790,8 @@ class HT_CTC_Admin_Customize_Styles {
             </div>
             <div class="input-field col s6">
                 <select name="ht_ctc_s4[s4_img_position]" class="select-2 s4_img_position">
-                    <option value="left" <?= $select_s4_img_position == 'left' ? 'SELECTED' : ''; ?> >Left</option>
-                    <option value="right" <?= $select_s4_img_position == 'right' ? 'SELECTED' : ''; ?> >Right</option>
+                    <option value="left" <?php echo $select_s4_img_position == 'left' ? 'SELECTED' : ''; ?> >Left</option>
+                    <option value="right" <?php echo $select_s4_img_position == 'right' ? 'SELECTED' : ''; ?> >Right</option>
                 </select>
             </div>
         </div>
@@ -813,7 +802,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image URL', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s4[s4_img_url]" value="<?= $s4_img_url ?>" id="s4_img_url" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s4[s4_img_url]" value="<?php echo $s4_img_url ?>" id="s4_img_url" type="text" class="ctc_no_demo" >
                 <label for="s4_img_url"><?php _e( 'Image URL(leave blank for default image)', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -824,7 +813,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s4[s4_img_size]" value="<?= $s4_img_size ?>" id="s4_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_4 svg'>
+                <input name="ht_ctc_s4[s4_img_size]" value="<?php echo $s4_img_size ?>" id="s4_img_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_4 svg'>
                 <label for="s4_img_size"><?php _e( 'Image Size (default 32px)', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( '(possible, keep the value less then or equal to 32px)', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
@@ -871,7 +860,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Line 1', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_line_1]" value="<?= $s5_line_1 ?>" id="s5_line_1" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s5[s5_line_1]" value="<?php echo $s5_line_1 ?>" id="s5_line_1" type="text" class="ctc_no_demo" >
                 <label for="s5_line_1"><?php _e( 'Line 1', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -882,7 +871,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Line 2', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_line_2]" value="<?= $s5_line_2 ?>" id="s5_line_2" type="text" class="ctc_oninput" data-update-type='text' data-update-selector='.ctc_s_5 .description'>
+                <input name="ht_ctc_s5[s5_line_2]" value="<?php echo $s5_line_2 ?>" id="s5_line_2" type="text" class="ctc_oninput" data-update-type='text' data-update-selector='.ctc_s_5 .description'>
                 <label for="s5_line_2"><?php _e( 'Line 2', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -893,7 +882,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Line 1 - Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s5[s5_line_1_color]" data-default-color="#000000" value="<?= $s5_line_1_color ?>" id="s5_line_1_color" type="text" data-update-type='color' data-update-selector='.ctc_s_5 .heading'>
+                <input class="ht-ctc-color" name="ht_ctc_s5[s5_line_1_color]" data-default-color="#000000" value="<?php echo $s5_line_1_color ?>" id="s5_line_1_color" type="text" data-update-type='color' data-update-selector='.ctc_s_5 .heading'>
             </div>
         </div>
 
@@ -903,7 +892,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Line 2 - Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s5[s5_line_2_color]" data-default-color="#000000" value="<?= $s5_line_2_color ?>" id="s5_line_2_color" type="text" data-update-type='color' data-update-selector='.ctc_s_5 .description'>
+                <input class="ht-ctc-color" name="ht_ctc_s5[s5_line_2_color]" data-default-color="#000000" value="<?php echo $s5_line_2_color ?>" id="s5_line_2_color" type="text" data-update-type='color' data-update-selector='.ctc_s_5 .description'>
             </div>
         </div>
 
@@ -913,7 +902,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Content Box Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s5[s5_background_color]" data-default-color="#ffffff" value="<?= $s5_background_color ?>" id="s5_background_color" type="text" data-update-type='background-color' data-update-selector='.ctc_s_5 .ctc_cta_stick'>
+                <input class="ht-ctc-color" name="ht_ctc_s5[s5_background_color]" data-default-color="#ffffff" value="<?php echo $s5_background_color ?>" id="s5_background_color" type="text" data-update-type='background-color' data-update-selector='.ctc_s_5 .ctc_cta_stick'>
             </div>
         </div>
 
@@ -923,7 +912,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Content Box Border Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="ht_ctc_s5[s5_border_color]" data-default-color="#dddddd" value="<?= $s5_border_color ?>" id="s5_border_color" type="text" data-update-type='border-color' data-update-selector='.ctc_s_5 .ctc_cta_stick'>
+                <input class="ht-ctc-color" name="ht_ctc_s5[s5_border_color]" data-default-color="#dddddd" value="<?php echo $s5_border_color ?>" id="s5_border_color" type="text" data-update-type='border-color' data-update-selector='.ctc_s_5 .ctc_cta_stick'>
             </div>
         </div>
 
@@ -933,7 +922,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image URL', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_img]" value="<?= $s5_img ?>" id="s5_img" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s5[s5_img]" value="<?php echo $s5_img ?>" id="s5_img" type="text" class="ctc_no_demo" >
                 <label for="s5_img">Leave blank for default image</label>
             </div>
         </div>
@@ -944,7 +933,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image Height', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_img_height]" value="<?= $s5_img_height ?>" id="s5_img_height" type="text" class="ctc_oninput" data-update-type='height' data-update-selector='.ctc_s_5 .s5_img'>
+                <input name="ht_ctc_s5[s5_img_height]" value="<?php echo $s5_img_height ?>" id="s5_img_height" type="text" class="ctc_oninput" data-update-type='height' data-update-selector='.ctc_s_5 .s5_img'>
                 <label for="s5_img_height"><?php _e( 'Image Height', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g.', 'click-to-chat-for-whatsapp' ); ?> 70px</p>
             </div>
@@ -956,7 +945,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Image Width', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_img_width]" value="<?= $s5_img_width ?>" id="s5_img_width" type="text" class="ctc_oninput" data-update-type='width' data-update-selector='.ctc_s_5 .s5_img'>
+                <input name="ht_ctc_s5[s5_img_width]" value="<?php echo $s5_img_width ?>" id="s5_img_width" type="text" class="ctc_oninput" data-update-type='width' data-update-selector='.ctc_s_5 .s5_img'>
                 <label for="s5_img_width"><?php _e( 'Image Width', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g.', 'click-to-chat-for-whatsapp' ); ?> 70px</p>
             </div>
@@ -968,7 +957,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Content Box Height', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_content_height]" value="<?= $s5_content_height ?>" id="s5_content_height" type="text" class="ctc_oninput"  data-update-type='height' data-update-selector='.ctc_s_5 .s5_content'>
+                <input name="ht_ctc_s5[s5_content_height]" value="<?php echo $s5_content_height ?>" id="s5_content_height" type="text" class="ctc_oninput"  data-update-type='height' data-update-selector='.ctc_s_5 .s5_content'>
                 <label for="s5_content_height"><?php _e( 'Content Box Height', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g.', 'click-to-chat-for-whatsapp' ); ?> 70px</p>
             </div>
@@ -980,7 +969,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Content Box Width', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s5[s5_content_width]" value="<?= $s5_content_width ?>" id="s5_content_width" type="text" class="ctc_oninput"  data-update-type='width' data-update-selector='.ctc_s_5 .s5_content'>
+                <input name="ht_ctc_s5[s5_content_width]" value="<?php echo $s5_content_width ?>" id="s5_content_width" type="text" class="ctc_oninput"  data-update-type='width' data-update-selector='.ctc_s_5 .s5_content'>
                 <label for="s5_content_width"><?php _e( 'Content Box Width', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g.', 'click-to-chat-for-whatsapp' ); ?> 270px, 100%</p>
             </div>
@@ -993,8 +982,8 @@ class HT_CTC_Admin_Customize_Styles {
             </div>
             <div class="input-field col s6">
                 <select name="ht_ctc_s5[s5_img_position]" class="select-2 ctc_no_demo">
-                    <option value="right" <?= $select_s5_img_position == 'right' ? 'SELECTED' : ''; ?> ><?php _e( 'Right', 'click-to-chat-for-whatsapp' ); ?></option>
-                    <option value="left" <?= $select_s5_img_position == 'left' ? 'SELECTED' : ''; ?> ><?php _e( 'Left', 'click-to-chat-for-whatsapp' ); ?></option>
+                    <option value="right" <?php echo $select_s5_img_position == 'right' ? 'SELECTED' : ''; ?> ><?php _e( 'Right', 'click-to-chat-for-whatsapp' ); ?></option>
+                    <option value="left" <?php echo $select_s5_img_position == 'left' ? 'SELECTED' : ''; ?> ><?php _e( 'Left', 'click-to-chat-for-whatsapp' ); ?></option>
                 </select>
                 <p class="description"><?php _e( 'If style position/located: Right to screen then select Right, if Left to screen then select Left', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
@@ -1034,7 +1023,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s6_txt_color" class="ht-ctc-color" name="ht_ctc_s6[s6_txt_color]" value="<?= $s6_txt_color ?>" type="text" style="height: 1.375rem;" data-update-type='color' data-update-selector='.ctc_s_6'>
+                <input id="s6_txt_color" class="ht-ctc-color" name="ht_ctc_s6[s6_txt_color]" value="<?php echo $s6_txt_color ?>" type="text" style="height: 1.375rem;" data-update-type='color' data-update-selector='.ctc_s_6'>
             </div>
         </div>
 
@@ -1045,7 +1034,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s6_txt_color_on_hover" class="ht-ctc-color" name="ht_ctc_s6[s6_txt_color_on_hover]" value="<?= $s6_txt_color_on_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s6_txt_color_on_hover" class="ht-ctc-color" name="ht_ctc_s6[s6_txt_color_on_hover]" value="<?php echo $s6_txt_color_on_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1056,11 +1045,11 @@ class HT_CTC_Admin_Customize_Styles {
             </div>
             <div class="input-field col s6">
                 <select id="s6_txt_decoration" name="ht_ctc_s6[s6_txt_decoration]" class="select-2 ctc_no_demo">
-                    <option value="initial" <?= $text_decoration_value == 'initial' ? 'SELECTED' : ''; ?> >initial</option>
-                    <option value="underline" <?= $text_decoration_value == 'underline' ? 'SELECTED' : ''; ?> >underline</option>
-                    <option value="overline" <?= $text_decoration_value == 'overline' ? 'SELECTED' : ''; ?> >overline</option>
-                    <option value="line-through" <?= $text_decoration_value == 'line-through' ? 'SELECTED' : ''; ?> >line-through</option>
-                    <option value="inherit" <?= $text_decoration_value == 'inherit' ? 'SELECTED' : ''; ?> >inherit</option>
+                    <option value="initial" <?php echo $text_decoration_value == 'initial' ? 'SELECTED' : ''; ?> >initial</option>
+                    <option value="underline" <?php echo $text_decoration_value == 'underline' ? 'SELECTED' : ''; ?> >underline</option>
+                    <option value="overline" <?php echo $text_decoration_value == 'overline' ? 'SELECTED' : ''; ?> >overline</option>
+                    <option value="line-through" <?php echo $text_decoration_value == 'line-through' ? 'SELECTED' : ''; ?> >line-through</option>
+                    <option value="inherit" <?php echo $text_decoration_value == 'inherit' ? 'SELECTED' : ''; ?> >inherit</option>
                 </select>
             </div>
         </div>
@@ -1072,11 +1061,11 @@ class HT_CTC_Admin_Customize_Styles {
             </div>
             <div class="input-field col s6">
                 <select id="s6_txt_decoration_on_hover" name="ht_ctc_s6[s6_txt_decoration_on_hover]" class="select-2 ctc_no_demo">
-                    <option value="initial" <?= $text_decoration_hover_value == 'initial' ? 'SELECTED' : ''; ?> >initial</option>
-                    <option value="underline" <?= $text_decoration_hover_value == 'underline' ? 'SELECTED' : ''; ?> >underline</option>
-                    <option value="overline" <?= $text_decoration_hover_value == 'overline' ? 'SELECTED' : ''; ?> >overline</option>
-                    <option value="line-through" <?= $text_decoration_hover_value == 'line-through' ? 'SELECTED' : ''; ?> >line-through</option>
-                    <option value="inherit" <?= $text_decoration_hover_value == 'inherit' ? 'SELECTED' : ''; ?> >inherit</option>
+                    <option value="initial" <?php echo $text_decoration_hover_value == 'initial' ? 'SELECTED' : ''; ?> >initial</option>
+                    <option value="underline" <?php echo $text_decoration_hover_value == 'underline' ? 'SELECTED' : ''; ?> >underline</option>
+                    <option value="overline" <?php echo $text_decoration_hover_value == 'overline' ? 'SELECTED' : ''; ?> >overline</option>
+                    <option value="line-through" <?php echo $text_decoration_hover_value == 'line-through' ? 'SELECTED' : ''; ?> >line-through</option>
+                    <option value="inherit" <?php echo $text_decoration_hover_value == 'inherit' ? 'SELECTED' : ''; ?> >inherit</option>
                 </select>
             </div>
         </div>
@@ -1127,7 +1116,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s7[s7_icon_size]" value="<?= $s7_icon_size ?>" id="s7_icon_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_7 svg'>
+                <input name="ht_ctc_s7[s7_icon_size]" value="<?php echo $s7_icon_size ?>" id="s7_icon_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_7 svg'>
                 <label for="s7_icon_size"><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g.', 'click-to-chat-for-whatsapp' ); ?> 20px</p>
             </div>
@@ -1139,7 +1128,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_icon_color" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s7[s7_icon_color]" value="<?= $s7_icon_color ?>" type="text" style="height: 1.375rem;" data-update-type='fill' data-update-selector='.ctc_s_7 svg path'>
+                <input id="s7_icon_color" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s7[s7_icon_color]" value="<?php echo $s7_icon_color ?>" type="text" style="height: 1.375rem;" data-update-type='fill' data-update-selector='.ctc_s_7 svg path'>
             </div>
         </div>
 
@@ -1149,7 +1138,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_icon_color_hover" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s7[s7_icon_color_hover]" value="<?= $s7_icon_color_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s7_icon_color_hover" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s7[s7_icon_color_hover]" value="<?php echo $s7_icon_color_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1159,7 +1148,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Border Padding Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s7[s7_border_size]" value="<?= $s7_border_size ?>" id="s7_border_size" type="text" class="ctc_oninput" data-update-type='padding' data-update-selector='.ctc_s_7 .ctc_s_7_icon_padding'>
+                <input name="ht_ctc_s7[s7_border_size]" value="<?php echo $s7_border_size ?>" id="s7_border_size" type="text" class="ctc_oninput" data-update-type='padding' data-update-selector='.ctc_s_7 .ctc_s_7_icon_padding'>
                 <label for="s7_border_size"><?php _e( 'Border Padding Size', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g. 12px', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
@@ -1171,7 +1160,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_border_color" class="ht-ctc-color" data-default-color="#25d366" name="ht_ctc_s7[s7_border_color]" value="<?= $s7_border_color ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_7 .ctc_s_7_icon_padding'>
+                <input id="s7_border_color" class="ht-ctc-color" data-default-color="#25d366" name="ht_ctc_s7[s7_border_color]" value="<?php echo $s7_border_color ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_7 .ctc_s_7_icon_padding'>
             </div>
         </div>
 
@@ -1181,7 +1170,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_border_color_hover" class="ht-ctc-color" data-default-color="#25d366" name="ht_ctc_s7[s7_border_color_hover]" value="<?= $s7_border_color_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s7_border_color_hover" class="ht-ctc-color" data-default-color="#25d366" name="ht_ctc_s7[s7_border_color_hover]" value="<?php echo $s7_border_color_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1191,7 +1180,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Border radius', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s7[s7_border_radius]" value="<?= $s7_border_radius ?>" id="s7_border_radius" type="text" class="ctc_oninput" data-update-type='border-radius' data-update-selector='.ctc_s_7 .ctc_s_7_icon_padding'>
+                <input name="ht_ctc_s7[s7_border_radius]" value="<?php echo $s7_border_radius ?>" id="s7_border_radius" type="text" class="ctc_oninput" data-update-type='border-radius' data-update-selector='.ctc_s_7 .ctc_s_7_icon_padding'>
                 <label for="s7_border_radius"><?php _e( 'Border radius', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g. 10px, 50% ( for round border add 50% )', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
@@ -1201,7 +1190,7 @@ class HT_CTC_Admin_Customize_Styles {
 
         <br><br>
 
-        <h5 style="display: inline-block;">Call to Action </h5>
+        <h5 style="display: flex;">Call to Action </h5>
         <hr>
         <!-- call to action - hover / show / hide -->
         <div class="row">
@@ -1209,10 +1198,10 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Display - Call to Action', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <select name="<?= $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_7 .ctc_cta'>
-                    <option value="hover" <?= $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
-                    <option value="show" <?= $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
-                    <option value="hide" <?= $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
+                <select name="<?php echo $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_7 .ctc_cta'>
+                    <option value="hover" <?php echo $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
+                    <option value="show" <?php echo $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
+                    <option value="hide" <?php echo $select_cta_type == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
                 </select>
             </div>
         </div>
@@ -1222,7 +1211,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?= $cta_textcolor ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_7 .ctc_cta_stick'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_textcolor]" data-default-color="#ffffff" value="<?php echo $cta_textcolor ?>" type="text" data-update-type='color' data-update-selector='.ctc_s_7 .ctc_cta_stick'>
             </div>
         </div>
 
@@ -1232,7 +1221,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input class="ht-ctc-color" name="<?= $dbrow; ?>[cta_bgcolor]" data-default-color="#25d366" value="<?= $cta_bgcolor ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_7 .ctc_cta_stick'>
+                <input class="ht-ctc-color" name="<?php echo $dbrow; ?>[cta_bgcolor]" data-default-color="#25d366" value="<?php echo $cta_bgcolor ?>" id="cta_bgcolor" type="text" data-update-type='background-color' data-update-selector='.ctc_s_7 .ctc_cta_stick'>
             </div>
         </div>
 
@@ -1242,7 +1231,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Font Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[cta_font_size]" value="<?= $cta_font_size ?>" id="s7_cta_font_size" type="text" class="" >
+                <input name="<?php echo $dbrow; ?>[cta_font_size]" value="<?php echo $cta_font_size ?>" id="s7_cta_font_size" type="text" class="" >
                 <label for="s7_cta_font_size"><?php _e( 'Font Size (e.g. 15px)', 'click-to-chat-for-whatsapp' ); ?></label>
                 <span class="helper-text"><?php _e( 'Leave blank for default settings', 'click-to-chat-for-whatsapp' ); ?></span>
             </div>
@@ -1287,9 +1276,9 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Display - Call to Action', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <select name="<?= $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_7_1 .ctc_cta'>
-                    <option value="hover" <?= $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
-                    <option value="show" <?= $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
+                <select name="<?php echo $dbrow; ?>[cta_type]" class="select_cta_type ctc_oninput" data-update-type='cta' data-update-selector='.ctc_s_7_1 .ctc_cta'>
+                    <option value="hover" <?php echo $select_cta_type == 'hover' ? 'SELECTED' : ''; ?> >On Hover</option>
+                    <option value="show" <?php echo $select_cta_type == 'show' ? 'SELECTED' : ''; ?> >Show</option>
                 </select>
             </div>
         </div>
@@ -1301,8 +1290,8 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[s7_icon_size]" value="<?= $s7_icon_size ?>" id="s7_icon_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_7_1 svg'>
-                <label for="s7_icon_size"><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?></label>
+                <input name="<?php echo $dbrow; ?>[s7_icon_size]" value="<?php echo $s7_icon_size ?>" id="s7_1_icon_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_7_1 svg'>
+                <label for="s7_1_icon_size"><?php _e( 'Icon Size', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g.', 'click-to-chat-for-whatsapp' ); ?> 20px</p>
             </div>
         </div>
@@ -1313,8 +1302,8 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Border Padding Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[s7_border_size]" value="<?= $s7_border_size ?>" id="s7_border_size" type="text" class="ctc_oninput" data-update-type='padding' data-update-selector='.ctc_s_7_1 .ctc_s_7_icon_padding'>
-                <label for="s7_border_size"><?php _e( 'Border Padding Size', 'click-to-chat-for-whatsapp' ); ?></label>
+                <input name="<?php echo $dbrow; ?>[s7_border_size]" value="<?php echo $s7_border_size ?>" id="s7_1_border_size" type="text" class="ctc_oninput" data-update-type='padding' data-update-selector='.ctc_s_7_1 .ctc_s_7_icon_padding'>
+                <label for="s7_1_border_size"><?php _e( 'Border Padding Size', 'click-to-chat-for-whatsapp' ); ?></label>
                 <p class="description"><?php _e( 'E.g. 12px', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
         </div>
@@ -1325,7 +1314,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon,Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_1_icon_color" class="ht-ctc-color" data-default-color="#ffffff" name="<?= $dbrow; ?>[s7_icon_color]" value="<?= $s7_icon_color ?>" type="text" style="height: 1.375rem;" data-update-type='fill' data-update-selector='.ctc_s_7_1 svg path' data-update-2-type='color' data-update-2-selector='.ctc_s_7_1 .ctc_s_7_1_cta'>
+                <input id="s7_1_icon_color" class="ht-ctc-color" data-default-color="#ffffff" name="<?php echo $dbrow; ?>[s7_icon_color]" value="<?php echo $s7_icon_color ?>" type="text" style="height: 1.375rem;" data-update-type='fill' data-update-selector='.ctc_s_7_1 svg path' data-update-2-type='color' data-update-2-selector='.ctc_s_7_1 .ctc_s_7_1_cta'>
             </div>
         </div>
 
@@ -1335,7 +1324,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon,Text Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_1_icon_color_hover" class="ht-ctc-color" data-default-color="#f4f4f4" name="<?= $dbrow; ?>[s7_icon_color_hover]" value="<?= $s7_icon_color_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s7_1_icon_color_hover" class="ht-ctc-color" data-default-color="#f4f4f4" name="<?php echo $dbrow; ?>[s7_icon_color_hover]" value="<?php echo $s7_icon_color_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1345,7 +1334,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_1_bgcolor" class="ht-ctc-color" data-default-color="#25d366" name="<?= $dbrow; ?>[s7_bgcolor]" value="<?= $s7_bgcolor ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_7_1'>
+                <input id="s7_1_bgcolor" class="ht-ctc-color" data-default-color="#25d366" name="<?php echo $dbrow; ?>[s7_bgcolor]" value="<?php echo $s7_bgcolor ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_7_1'>
             </div>
         </div>
 
@@ -1355,7 +1344,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s7_1_bgcolor_hover" class="ht-ctc-color" data-default-color="#25d366" name="<?= $dbrow; ?>[s7_bgcolor_hover]" value="<?= $s7_bgcolor_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s7_1_bgcolor_hover" class="ht-ctc-color" data-default-color="#25d366" name="<?php echo $dbrow; ?>[s7_bgcolor_hover]" value="<?php echo $s7_bgcolor_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1365,7 +1354,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Font Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="<?= $dbrow; ?>[cta_font_size]" value="<?= $cta_font_size ?>" id="s7_1_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_7_1 .ctc_cta'>
+                <input name="<?php echo $dbrow; ?>[cta_font_size]" value="<?php echo $cta_font_size ?>" id="s7_1_cta_font_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_7_1 .ctc_cta'>
                 <label for="s7_1_cta_font_size"><?php _e( 'Font Size (e.g. 15px)', 'click-to-chat-for-whatsapp' ); ?></label>
                 <span class="helper-text"><?php _e( 'Leave blank for default settings', 'click-to-chat-for-whatsapp' ); ?></span>
             </div>
@@ -1398,6 +1387,13 @@ class HT_CTC_Admin_Customize_Styles {
         $s8_text_size = ( isset( $options['s8_text_size']) ) ? esc_attr( $options['s8_text_size'] ) : '';
         $s8_icon_size = ( isset( $options['s8_icon_size']) ) ? esc_attr( $options['s8_icon_size'] ) : '';
         $s8_btn_size = ( isset( $options['s8_btn_size']) ) ? esc_attr( $options['s8_btn_size'] ) : '';
+        $s8_m_fullwidth_checkbox = ( isset( $options['s8_m_fullwidth']) ) ? esc_attr( $options['s8_m_fullwidth'] ) : '';
+        
+        $s8_m_fullwidth_css = "";
+        if ("1" !== $s8_m_fullwidth_checkbox) {
+            $s8_m_fullwidth_css = "display:none;";
+        }
+
         ?>
         <ul class="collapsible ht_ctc_customize_style ht_ctc_s8" data-collapsible="accordion" data-style='8'>
         <li>
@@ -1412,7 +1408,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s8_txt_color" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_txt_color]" value="<?= $s8_txt_color ?>" type="text" style="height: 1.375rem;" data-update-type='color' data-update-selector='.ctc_s_8 .s8_span'>
+                <input id="s8_txt_color" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_txt_color]" value="<?php echo $s8_txt_color ?>" type="text" style="height: 1.375rem;" data-update-type='color' data-update-selector='.ctc_s_8 .s8_span'>
             </div>
         </div>
 
@@ -1422,7 +1418,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s8_txt_color_on_hover" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_txt_color_on_hover]" value="<?= $s8_txt_color_on_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s8_txt_color_on_hover" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_txt_color_on_hover]" value="<?php echo $s8_txt_color_on_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1432,7 +1428,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s8_bg_color" class="ht-ctc-color" data-default-color="#26a69a" name="ht_ctc_s8[s8_bg_color]" value="<?= $s8_bg_color ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_8 .s_8'>
+                <input id="s8_bg_color" class="ht-ctc-color" data-default-color="#26a69a" name="ht_ctc_s8[s8_bg_color]" value="<?php echo $s8_bg_color ?>" type="text" style="height: 1.375rem;" data-update-type='background-color' data-update-selector='.ctc_s_8 .s_8'>
             </div>
         </div>
 
@@ -1442,7 +1438,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Background Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s8_bg_color_on_hover" class="ht-ctc-color" data-default-color="#26a69a" name="ht_ctc_s8[s8_bg_color_on_hover]" value="<?= $s8_bg_color_on_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s8_bg_color_on_hover" class="ht-ctc-color" data-default-color="#26a69a" name="ht_ctc_s8[s8_bg_color_on_hover]" value="<?php echo $s8_bg_color_on_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1452,7 +1448,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Color', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s8_icon_color" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_icon_color]" value="<?= $s8_icon_color ?>" type="text" style="height: 1.375rem;" data-update-type='fill' data-update-selector='.ctc_s_8 svg path'>
+                <input id="s8_icon_color" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_icon_color]" value="<?php echo $s8_icon_color ?>" type="text" style="height: 1.375rem;" data-update-type='fill' data-update-selector='.ctc_s_8 svg path'>
             </div>
         </div>
 
@@ -1462,7 +1458,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Icon Color on Hover', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input id="s8_icon_color_on_hover" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_icon_color_on_hover]" value="<?= $s8_icon_color_on_hover ?>" type="text" style="height: 1.375rem;">
+                <input id="s8_icon_color_on_hover" class="ht-ctc-color" data-default-color="#ffffff" name="ht_ctc_s8[s8_icon_color_on_hover]" value="<?php echo $s8_icon_color_on_hover ?>" type="text" style="height: 1.375rem;">
             </div>
         </div>
 
@@ -1475,9 +1471,9 @@ class HT_CTC_Admin_Customize_Styles {
             </div>
             <div class="input-field col s6">
                 <select name="ht_ctc_s8[s8_icon_position]" class="select-2 ctc_no_demo">
-                    <option value="left" <?= $icon_position_value == 'left' ? 'SELECTED' : ''; ?> >Left</option>
-                    <option value="right" <?= $icon_position_value == 'right' ? 'SELECTED' : ''; ?> >Right</option>
-                    <option value="hide" <?= $icon_position_value == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
+                    <option value="left" <?php echo $icon_position_value == 'left' ? 'SELECTED' : ''; ?> >Left</option>
+                    <option value="right" <?php echo $icon_position_value == 'right' ? 'SELECTED' : ''; ?> >Right</option>
+                    <option value="hide" <?php echo $icon_position_value == 'hide' ? 'SELECTED' : ''; ?> >Hide</option>
                 </select>
                 <!-- <label>Icon Position</label> -->
             </div>
@@ -1490,7 +1486,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Text Size', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s8[s8_text_size]" value="<?= $s8_text_size ?>" id="s8_text_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_8 .s8_span'>
+                <input name="ht_ctc_s8[s8_text_size]" value="<?php echo $s8_text_size ?>" id="s8_text_size" type="text" class="ctc_oninput" data-update-type='font-size' data-update-selector='.ctc_s_8 .s8_span'>
                 <label for="s8_text_size"><?php _e( 'Text Size  -  E.g. 12px', 'click-to-chat-for-whatsapp' ); ?></label>
                 <span class="helper-text"><?php _e( 'Leave blank for default settings', 'click-to-chat-for-whatsapp' ); ?></span>
             </div>
@@ -1502,7 +1498,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p>Icon Size</p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s8[s8_icon_size]" value="<?= $s8_icon_size ?>" id="s8_icon_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_8 svg'>
+                <input name="ht_ctc_s8[s8_icon_size]" value="<?php echo $s8_icon_size ?>" id="s8_icon_size" type="text" class="ctc_oninput" data-update-type='height' data-update-type-2='width' data-update-selector='.ctc_s_8 svg'>
                 <label for="s8_icon_size"><?php _e( 'Icon Size  -  E.g. 16px', 'click-to-chat-for-whatsapp' ); ?></label>
                 <span class="helper-text"><?php _e( 'Leave blank for default settings', 'click-to-chat-for-whatsapp' ); ?></span>
             </div>
@@ -1515,8 +1511,8 @@ class HT_CTC_Admin_Customize_Styles {
             </div>
             <div class="input-field col s6">
                 <select name="ht_ctc_s8[s8_btn_size]" class="select-2 ctc_no_demo">
-                    <option value="btn" <?= $s8_btn_size == 'btn' ? 'SELECTED' : ''; ?> ><?php _e( 'Normal', 'click-to-chat-for-whatsapp' ); ?></option>
-                    <option value="btn-large" <?= $s8_btn_size == 'btn-large' ? 'SELECTED' : ''; ?> ><?php _e( 'Large', 'click-to-chat-for-whatsapp' ); ?></option>
+                    <option value="btn" <?php echo $s8_btn_size == 'btn' ? 'SELECTED' : ''; ?> ><?php _e( 'Normal', 'click-to-chat-for-whatsapp' ); ?></option>
+                    <option value="btn-large" <?php echo $s8_btn_size == 'btn-large' ? 'SELECTED' : ''; ?> ><?php _e( 'Large', 'click-to-chat-for-whatsapp' ); ?></option>
                 </select>
             </div>
         </div>
@@ -1526,35 +1522,20 @@ class HT_CTC_Admin_Customize_Styles {
             <div class="col s6">
                 <p><?php _e( 'Full Width on Mobile', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
-            <div class="input-field col s6">
-                <?php
-                if ( isset( $options['s8_m_fullwidth'] ) ) {
-                    ?>
-                    <p>
-                        <label>
-                            <input name="<?= $dbrow; ?>[s8_m_fullwidth]" type="checkbox" value="1" <?php checked( $options['s8_m_fullwidth'], 1 ); ?> id="s8_m_fullwidth" class="ctc_no_demo"/>
-                            <span><?php _e( 'Full Width on Mobile', 'click-to-chat-for-whatsapp' ); ?></span>
-                        </label>
-                    </p>
-                    <?php
-                } else {
-                ?>
+            <div class="input-field col s6 cs_m_fullwidth">
                 <p>
                     <label>
-                        <input name="<?= $dbrow; ?>[s8_m_fullwidth]" type="checkbox" value="1" id="s8_m_fullwidth" class="ctc_no_demo"/>
+                        <input name="<?php echo $dbrow; ?>[s8_m_fullwidth]" type="checkbox" value="1" <?php checked( $s8_m_fullwidth_checkbox, 1 ); ?> class="ctc_no_demo" id="s8_m_fullwidth" />
                         <span><?php _e( 'Full Width on Mobile', 'click-to-chat-for-whatsapp' ); ?></span>
                     </label>
                 </p>
-                <?php
-                }
-                ?>
+
+                <p class="m_fullwidth_description description" style="<?php echo $s8_m_fullwidth_css ?>">
+                    Set position at <a href="<?php echo admin_url( 'admin.php?page=click-to-chat#position_to_place' ); ?>" target="_blank"> Click to Chat → Position to Place (Mobile)</a>
+                </p>
             </div>
-        </div>
 
-        <p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/style-8/"><?php _e( 'Style-8', 'click-to-chat-for-whatsapp' ); ?></a></p>
-        
-
-        </div>
+            <p class="description"><a target="_blank" href="https://holithemes.com/plugins/click-to-chat/style-8/"><?php _e( 'Style-8', 'click-to-chat-for-whatsapp' ); ?></a></p>
         </div>
         </li>
         </ul>
@@ -1576,7 +1557,7 @@ class HT_CTC_Admin_Customize_Styles {
         ?>
         <ul class="collapsible ht_ctc_customize_style ht_ctc_s99" data-collapsible="accordion" data-style='99'>
         <li>
-        <div class="collapsible-header"><?php _e( 'Add your own image / GIF (Style 99)', 'click-to-chat-for-whatsapp' ); ?>
+        <div class="collapsible-header"><?php _e( 'Add your own image / GIF (Style-99)', 'click-to-chat-for-whatsapp' ); ?>
             <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
         </div>
         <div class="collapsible-body">
@@ -1587,7 +1568,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p>Image URL</p>
             </div> -->
             <div class="input-field col s12">
-                <input name="ht_ctc_s99[s99_dekstop_img_url]" value="<?= $s_99_dekstop_img_url ?>" id="s99_dekstop_img_url" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s99[s99_dekstop_img_url]" value="<?php echo $s_99_dekstop_img_url ?>" id="s99_dekstop_img_url" type="text" class="ctc_no_demo" >
                 <label for="s99_dekstop_img_url"><?php _e( 'Image URL - Desktop', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -1598,7 +1579,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p>Image URL</p>
             </div> -->
             <div class="input-field col s12">
-                <input name="ht_ctc_s99[s99_mobile_img_url]" value="<?= $s_99_mobile_img_url ?>" id="s99_mobile_img_url" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s99[s99_mobile_img_url]" value="<?php echo $s_99_mobile_img_url ?>" id="s99_mobile_img_url" type="text" class="ctc_no_demo" >
                 <label for="s99_mobile_img_url"><?php _e( 'Image URL - Mobile', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -1609,7 +1590,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Desktop - Image Height', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s99[s99_desktop_img_height]" value="<?= $s_99_desktop_img_height ?>" id="s99_desktop_img_height" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s99[s99_desktop_img_height]" value="<?php echo $s_99_desktop_img_height ?>" id="s99_desktop_img_height" type="text" class="ctc_no_demo" >
                 <label for="s99_desktop_img_height"><?php _e( 'Desktop - Image Height', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -1620,7 +1601,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Desktop - Image Width', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s99[s99_desktop_img_width]" value="<?= $s_99_desktop_img_width ?>" id="s99_desktop_img_width" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s99[s99_desktop_img_width]" value="<?php echo $s_99_desktop_img_width ?>" id="s99_desktop_img_width" type="text" class="ctc_no_demo" >
                 <label for="s99_desktop_img_width"><?php _e( 'Desktop - Image Width', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -1631,7 +1612,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Mobile - Image Height', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s99[s99_mobile_img_height]" value="<?= $s_99_mobile_img_height ?>" id="s99_mobile_img_height" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s99[s99_mobile_img_height]" value="<?php echo $s_99_mobile_img_height ?>" id="s99_mobile_img_height" type="text" class="ctc_no_demo" >
                 <label for="s99_mobile_img_height"><?php _e( 'Mobile - Image Height', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>
@@ -1642,7 +1623,7 @@ class HT_CTC_Admin_Customize_Styles {
                 <p><?php _e( 'Mobile - Image Width', 'click-to-chat-for-whatsapp' ); ?></p>
             </div>
             <div class="input-field col s6">
-                <input name="ht_ctc_s99[s99_mobile_img_width]" value="<?= $s_99_mobile_img_width ?>" id="s99_mobile_img_width" type="text" class="ctc_no_demo" >
+                <input name="ht_ctc_s99[s99_mobile_img_width]" value="<?php echo $s_99_mobile_img_width ?>" id="s99_mobile_img_width" type="text" class="ctc_no_demo" >
                 <label for="s99_mobile_img_width"><?php _e( 'Mobile - Image Width', 'click-to-chat-for-whatsapp' ); ?></label>
             </div>
         </div>

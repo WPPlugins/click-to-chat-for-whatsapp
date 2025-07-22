@@ -30,6 +30,13 @@ class HT_CTC_Chat {
     }
 
 
+    public function is_valid_http_url( $url ) {
+        return is_string( $url ) &&
+            filter_var( $url, FILTER_VALIDATE_URL ) &&
+            in_array( parse_url( $url, PHP_URL_SCHEME ), [ 'http', 'https' ], true );
+    }
+
+
     /**
      * Chat
      * 
@@ -43,15 +50,15 @@ class HT_CTC_Chat {
         
         do_action('ht_ctc_ah_start_the_chat');
 
-        $options = get_option('ht_ctc_chat_options');
-        $othersettings = get_option('ht_ctc_othersettings');
-        $greetings = get_option('ht_ctc_greetings_options');
-        $greetings_settings = get_option('ht_ctc_greetings_settings');
+        $options = get_option('ht_ctc_chat_options', []);
+        $othersettings = get_option('ht_ctc_othersettings', []);
+        $greetings = get_option('ht_ctc_greetings_options', []);
+        $greetings_settings = get_option('ht_ctc_greetings_settings', []);
         $type = "chat";
         $is_editor = '';
 
         // If db values are not correct
-		if ( !is_array($options)  || !isset($options['number']) ) {
+		if ( !is_array($options) ) {
             return;
         }
 		
@@ -63,6 +70,7 @@ class HT_CTC_Chat {
         // includes..
         include_once HT_CTC_PLUGIN_DIR .'new/inc/commons/class-ht-ctc-formatting.php';
 
+        // if its an editor page then dont load chat.
         if ( class_exists( 'HT_CTC_Formatting' ) && method_exists( 'HT_CTC_Formatting', 'is_page_builder_editor' ) ) {
             $is_editor = HT_CTC_Formatting::is_page_builder_editor();
             if ( 'y' == $is_editor ) {
@@ -89,6 +97,7 @@ class HT_CTC_Chat {
         $post_title = esc_html( get_the_title() );
 
         if ( is_home() || is_front_page() ) {
+            // note: in home page..  get_post_id is gettings based on https://example.com/wp-admin/customize.php? home page settings. but not the actual page id of the home page its a template page.
             // is home page
             $page_url = home_url('/');
             // if home page is a loop then return site name.. (instead of getting the last post title in that loop)
@@ -98,12 +107,16 @@ class HT_CTC_Chat {
             if ( is_page() ) {
                 $post_title = esc_html( get_the_title() );
             }
+
+            // home page. not singular. get_the_id might not be correct.. no page level settings
+            // $is_page_level_settings = 'no';
+
+
         } elseif ( is_singular() ) {
             // is singular
             $page_url = get_permalink();
             $post_title = esc_html( get_the_title() );
         } elseif ( is_archive() ) {
-
             //no page level settings for archive pages
             $is_page_level_settings = 'no';
 
@@ -132,6 +145,10 @@ class HT_CTC_Chat {
 
         // is shop page
         if ( class_exists( 'WooCommerce' ) && function_exists( 'is_shop') && function_exists( 'wc_get_page_id') && is_shop() ) {
+
+            // mightbe an archive page, but shop page have page level settings
+            $is_page_level_settings = 'yes';
+            
             $page_id = wc_get_page_id( 'shop' );
             $post_title = esc_html( get_the_title( $page_id ) );
         }
@@ -139,6 +156,11 @@ class HT_CTC_Chat {
         // page level
         $ht_ctc_pagelevel = [];
 
+        // if page level settings are disabled from other settings
+        if ( isset($othersettings['disable_page_level_settings']) ) {
+            // page level settings disabled
+            $is_page_level_settings = 'no';
+        }
 
         if ( 'no' !== $is_page_level_settings ) {
             $ht_ctc_pagelevel = get_post_meta( $page_id, 'ht_ctc_pagelevel', true );
@@ -171,6 +193,8 @@ class HT_CTC_Chat {
         // default position overwrite at js, but useful in amp pages
         $default_position = '';
         include HT_CTC_PLUGIN_DIR .'new/inc/commons/position-to-place.php';
+
+        // position: e.g. position: fixed; bottom: 15px; right: 15px;
         $ht_ctc_chat['position'] = $position;
         $ht_ctc_chat['position_mobile'] = $position_mobile;
         
@@ -188,21 +212,37 @@ class HT_CTC_Chat {
             }
         }
 
-        $ht_ctc_chat['number'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['number'], 'Click to Chat for WhatsApp', 'number' );
+        $ht_ctc_chat['custom_url_d'] = ( isset( $options['custom_url_d'] ) ) ? esc_attr($options['custom_url_d']) : '';
+        $ht_ctc_chat['custom_url_m'] = ( isset( $options['custom_url_m'] ) ) ? esc_attr($options['custom_url_m']) : '';
 
+        // multilinugal - wpml, polylang
+        // if ( function_exists( 'wpml_translate_single_string' ) ) {
+            // number
+            $ht_ctc_chat['number'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['number'], 'Click to Chat for WhatsApp', 'number' );
+            // call to action
+            $ht_ctc_chat['call_to_action'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['call_to_action'], 'Click to Chat for WhatsApp', 'call_to_action' );
+            // prefilled text
+            $ht_ctc_chat['pre_filled'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['pre_filled'], 'Click to Chat for WhatsApp', 'pre_filled' );
+        // }
+        
+        // page level settings (have to be after the multilingual)
         if ( isset($ht_ctc_pagelevel['number']) ) {
-            $ht_ctc_chat['number'] = esc_attr($ht_ctc_pagelevel['number']);
-        }
+            $page_number = esc_attr($ht_ctc_pagelevel['number']);
+            if ( '' !== $page_number ) {
+                $ht_ctc_chat['number'] = $page_number;
 
-        // call to action
-        $ht_ctc_chat['call_to_action'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['call_to_action'], 'Click to Chat for WhatsApp', 'call_to_action' );
+                // if page level number is added - it have higher priority then global number and global custom urls. so make custom urls empty.
+                $ht_ctc_chat['custom_url_d'] = '';
+                $ht_ctc_chat['custom_url_m'] = '';
+
+                // if page level custom url added then overwrite the global custom urls and the above blank values to page level custom urls.
+                // page level custom url have higher priority then page level number, global custom urls, global number.
+            }
+        }
 
         if ( isset($ht_ctc_pagelevel['call_to_action']) ) {
             $ht_ctc_chat['call_to_action'] = esc_attr($ht_ctc_pagelevel['call_to_action']);
         }
-
-        // prefilled text
-        $ht_ctc_chat['pre_filled'] = apply_filters( 'wpml_translate_single_string', $ht_ctc_chat['pre_filled'], 'Click to Chat for WhatsApp', 'pre_filled' );
 
         if ( isset($ht_ctc_pagelevel['pre_filled']) ) {
             $ht_ctc_chat['pre_filled'] = esc_attr($ht_ctc_pagelevel['pre_filled']);
@@ -219,18 +259,6 @@ class HT_CTC_Chat {
 
         $ht_ctc_chat['display_mobile'] = (isset($options['display_mobile'])) ? esc_attr($options['display_mobile']) : 'show';
         $ht_ctc_chat['display_desktop'] = (isset($options['display_desktop'])) ? esc_attr($options['display_desktop']) : 'show';
-
-        // number not added and is administrator
-        $no_number = '';
-        
-        if ( '' == $ht_ctc_chat['number'] ) {
-            $no_number = "<p style='background-color:#ffffff; margin:0; border:1px solid #fbfbfb; padding:7px; border-radius:4px; box-shadow:5px 10px 8px #888888;'>No WhatsApp Number Found!</p>";
-            if ( current_user_can('administrator') ) {
-                $admin_url = admin_url( 'admin.php?page=click-to-chat' );
-                $admin_link = "<a href='$admin_url'>WhatsApp number</a>";
-                $no_number = "<p style='background-color:#ffffff; margin:0; border:1px solid #fbfbfb; padding:11px; border-radius:4px; box-shadow:5px 10px 8px #888888;'>No WhatsApp Number Found!<br><small style='color:red;'>Admin Notice:<br></small><small>Add $admin_link at pluign Settings<br>If already added, <strong>clear the Cache</strong> and try.<br>If still an issue, please contact plugin developers</small></p>";
-            }
-        }
 
         // notification badge
         $ht_ctc_chat['notification_badge'] = (isset($othersettings['notification_badge'])) ? 'show' : 'hide';
@@ -251,8 +279,10 @@ class HT_CTC_Chat {
         // schedule
         $ht_ctc_chat['schedule'] = 'no';
 
-        $zindex = (isset($othersettings['zindex'])) ? esc_attr($othersettings['zindex']) : '';
-        $zindex = ('' == $zindex) ? '99999999' : $zindex;
+        // z-index. have to be numeric value.
+        $zindex_raw = isset($othersettings['zindex']) ? $othersettings['zindex'] : '';
+        $zindex = (is_scalar($zindex_raw) && is_numeric(trim($zindex_raw))) ? trim($zindex_raw) : '99999999';
+        $zindex = esc_attr($zindex);
 
         $analytics = (isset($othersettings['analytics'])) ? esc_attr($othersettings['analytics']) : 'all';
 
@@ -326,61 +356,10 @@ class HT_CTC_Chat {
         // @uses at styles.
         $is_same_side = 'yes';
 
-        // if desktop and mobile not same settings and not same position side
+        // if desktop and mobile not same settings and not same position side right/left
         if ( !isset( $options['same_settings']) && $side !== $mobile_side ) {
             $is_same_side = 'no';
             $ht_ctc_chat['class_names'] .= " ctc_side_positions ";
-        }
-
-
-
-        // AMP
-        $is_amp = false;
-        $on = "";
-
-        /**
-         * AMP
-         * ampforwp_is_amp_endpoint  / is_amp_endpoint / amp_is_request
-         * 
-         * scripts handles at class-ht-ctc-scripts.php
-         */
-        if ( isset($othersettings['amp']) ) {
-            if ( function_exists( 'amp_is_request' ) && amp_is_request() ) {
-            
-                $is_amp = true;
-
-                if ( 'yes' == $is_mobile ) {
-                    if ( 'show' == $ht_ctc_chat['display_mobile'] ) {
-                        $display_css = "";
-                    }
-                } else {
-                    if ( 'show' == $ht_ctc_chat['display_desktop'] ) {
-                        $display_css = "";
-                    }
-                }
-                $display_css .= "cursor:pointer;";
-
-                $pre = rawurlencode($ht_ctc_chat['pre_filled']);
-                // 'single quote', 'double quote', '&', '<', '>'
-                $pre = str_replace( array('%26%23039%3B', '%26quot%3B', '%26amp%3B', '%26lt%3B', '%26gt%3B'), array('', '', '', '<', '>'), $pre);
-                $ext = $ht_ctc_chat['number'] . '?text=' . $pre;
-                $wame_link = "https://wa.me/$ext";
-                $on = "on=\"tap:AMP.navigateTo(url='$wame_link', target='_blank', opener='')\"";
-
-                // no need to deregister here. since 3.20 handles while adding scripts.
-                wp_deregister_script( 'ht_ctc_app_js' );
-                wp_deregister_script( 'ht_ctc_woo_js' );
-            }
-        }
-        
-
-        /**
-         * greetings
-         * 
-         *  dont load if its an AMP page or if no greetings dialog selected
-         */
-        if ( false == $is_amp ) {
-            include HT_CTC_PLUGIN_DIR .'new/inc/greetings/class-ht-ctc-chat-greetings.php';
         }
 
         // webhook
@@ -416,6 +395,19 @@ class HT_CTC_Chat {
 
         // url_target_d
         $ctc['url_target_d'] = $ht_ctc_chat['url_target_d'];
+
+        // custom url - desktop
+        if ( 'custom_url' === $ht_ctc_chat['url_structure_d'] && $this->is_valid_http_url( $ht_ctc_chat['custom_url_d'] ) ) {
+            $ctc['custom_url_d'] = esc_url( $ht_ctc_chat['custom_url_d'] );
+            $ht_ctc_chat['url_structure_d'] = 'custom_url';
+        }
+
+        // custom url - mobile
+        if ( 'custom_url' === $ht_ctc_chat['url_structure_m'] && $this->is_valid_http_url( $ht_ctc_chat['custom_url_m'] ) ) {
+            $ctc['custom_url_m'] = esc_url( $ht_ctc_chat['custom_url_m'] );
+            $ht_ctc_chat['url_structure_m'] = 'custom_url';
+
+        }
 
         // anlalytics count type
         if ( 'session' == $analytics ) {
@@ -505,6 +497,11 @@ class HT_CTC_Chat {
             }
         }
         $ctc['pixel_event_name'] = $pixel_event_name;
+
+        // if no number content is added. i.e. if no number is set in the plugin settings.
+        if ( '' == $ht_ctc_chat['number'] ) {
+            $ctc['no_number'] = 'No WhatsApp Number Found!';
+        }
 
         $ctc = apply_filters( 'ht_ctc_fh_ctc', $ctc );
 
@@ -646,13 +643,87 @@ class HT_CTC_Chat {
             return;
         }
 
+        // AMP
+        $is_amp = false;
+        $on = "";
+
+        /**
+         * AMP
+         * ampforwp_is_amp_endpoint  / is_amp_endpoint / amp_is_request
+         * 
+         * scripts handles at class-ht-ctc-scripts.php
+         */
+        if ( isset($othersettings['amp']) ) {
+            if ( function_exists( 'amp_is_request' ) && amp_is_request() ) {
+            
+                $is_amp = true;
+
+                if ( 'yes' == $is_mobile ) {
+                    if ( 'show' == $ht_ctc_chat['display_mobile'] ) {
+                        $display_css = "";
+                    }
+                } else {
+                    if ( 'show' == $ht_ctc_chat['display_desktop'] ) {
+                        $display_css = "";
+                    }
+                }
+                $display_css .= "cursor:pointer;";
+
+                $pre = rawurlencode($ht_ctc_chat['pre_filled']);
+                // 'single quote', 'double quote', '&', '<', '>'
+                $pre = str_replace( array('%26%23039%3B', '%26quot%3B', '%26amp%3B', '%26lt%3B', '%26gt%3B'), array('', '', '', '<', '>'), $pre);
+                $ext = $ht_ctc_chat['number'] . '?text=' . $pre;
+                $wame_link = "https://wa.me/$ext";
+                $on = "on=\"tap:AMP.navigateTo(url='$wame_link', target='_blank', opener='')\"";
+
+                // no need to deregister here. since 3.20 handles while adding scripts.
+                wp_deregister_script( 'ht_ctc_app_js' );
+                wp_deregister_script( 'ht_ctc_woo_js' );
+            }
+        }
+        
+
+        /**
+         * greetings hook ht_ctc_ah_in_fixed_position.
+         *  dont load if its an AMP page
+         */
+        if ( false == $is_amp ) {
+            include HT_CTC_PLUGIN_DIR .'new/inc/greetings/class-ht-ctc-chat-greetings.php';
+        }
+
+        // if no number is set then only load the message.
+        if ( '' == $ht_ctc_chat['number'] ) {
+            ?>
+            <div class="ctc-no-number-message" style="display:none; <?php echo $default_position ?> z-index: <?php echo $zindex + 5 ?>; max-width:410px; background-color:#fff; margin:0; border:1px solid #fbfbfb; padding:11px; border-radius:4px; box-shadow:5px 10px 8px #888;">
+                <span onclick="this.closest('.ctc-no-number-message').style.display='none';" style="position:absolute; top:5px; right:5px; background:transparent; border:none; font-size:18px; line-height:1; cursor:pointer;">&times;</span>
+                <p style="margin:0;">No WhatsApp Number Found!</p>
+                <?php
+                // if admin user then load admin notice to add number.
+                if ( current_user_can('administrator') ) {
+                    $admin_url  = esc_url( admin_url( 'admin.php?page=click-to-chat' ) );
+                    ?>
+                    <p style="margin:0;">
+                        <small style="color:red;">Admin Notice:</small><br>
+                        <small>
+                            Add <a href="<?php echo esc_url( $admin_url ) ?>">WhatsApp number</a> at plugin settings.<br>
+                            If already added, <strong>clear the cache</strong> and try again.<br>
+                            If still an issue, please contact plugin developers.
+                        </small>
+                    </p>
+                    <?php
+                }
+                ?>
+            </div>
+            <?php
+        }
+
 
         // load style
         if ( is_file( $path ) ) {
             do_action('ht_ctc_ah_before_fixed_position');
             ?>  
-            <div class="<?= $ht_ctc_chat['class_names'] ?>" id="<?= $ht_ctc_chat['id'] ?>"  
-                style="<?= $display_css ?> <?= $default_position ?>" <?= $ht_ctc_os['attributes'] ?> <?= $on ?> >
+            <div class="<?php echo $ht_ctc_chat['class_names'] ?>" id="<?php echo $ht_ctc_chat['id'] ?>"  
+                style="<?php echo $display_css ?> <?php echo $default_position ?>" <?php echo $ht_ctc_os['attributes'] ?> <?php echo $on ?> >
                 <?php
                 // add greetings dialog
                 do_action('ht_ctc_ah_in_fixed_position');
@@ -663,7 +734,7 @@ class HT_CTC_Chat {
                 if ( 'show' == $ht_ctc_chat['notification_badge'] ) {
                     ?>
                     <span class="ht_ctc_notification" style="display:none; padding:0px; margin:0px; position:relative; float:right; z-index:9999999;">
-                        <span class="ht_ctc_badge" style="position: absolute; top: -11px; right: -11px; font-size:12px; font-weight:600; height:22px; width:22px; box-sizing:border-box; border-radius:50%; <?= $notification_border ?> background:<?= $notification_bg_color ?>; color:<?= $notification_text_color ?>; display:flex; justify-content:center; align-items:center;"><?= $ht_ctc_chat['notification_count'] ?></span>
+                        <span class="ht_ctc_badge" style="position: absolute; top: -11px; right: -11px; font-size:12px; font-weight:600; height:22px; width:22px; box-sizing:border-box; border-radius:50%; <?php echo $notification_border ?> background:<?php echo $notification_bg_color ?>; color:<?php echo $notification_text_color ?>; display:flex; justify-content:center; align-items:center;"><?php echo $ht_ctc_chat['notification_count'] ?></span>
                     </span>
                     <?php
                 }
@@ -681,15 +752,10 @@ class HT_CTC_Chat {
             </div>
             <?php
             do_action('ht_ctc_ah_after_fixed_position');
-            
 
-            // if js var not available, dont depend on this element ht_ctc_chat_data
-            // no_number may be needed.
+            $nonce = wp_create_nonce( 'wp_rest' );
             ?>
-            <span class="ht_ctc_chat_data" 
-                data-no_number="<?= $no_number ?>"
-                data-settings="<?= $ht_ctc_settings ?>" 
-            ></span>
+            <span class="ht_ctc_chat_data" data-settings="<?= $ht_ctc_settings ?>" data-rest="<?php echo esc_attr( $nonce ) ?>"></span>
             <?php
 
         }
@@ -700,12 +766,5 @@ class HT_CTC_Chat {
 }
 
 new HT_CTC_Chat();
-
-// $ht_ctc_chat = new HT_CTC_Chat();
-
-// // wp_footer / wp_head / get_footer
-// $ht_ctc_chat_load_position = apply_filters( 'ht_ctc_chat_load_position', 'wp_footer' );
-
-// add_action( "$ht_ctc_chat_load_position", array( $ht_ctc_chat, 'chat' ) );
 
 endif; // END class_exists check

@@ -16,9 +16,12 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 (function ($) {
-
+    
+    console.log('ht_ctc_admin.js loaded');
     // ready
     $(function () {
+
+        // var all_intl_instances = [];
 
         var admin_ctc = {};
         try {
@@ -177,6 +180,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (update_type && update_class) {
                         console.log('update');
                         $(update_class).css(update_type, color);
+
+                        // If updating message box, also change ::before element via CSS variable
+                        if (update_class === '.template-greetings-1 .ctc_g_message_box') {
+                            document.documentElement.style.setProperty('--ctc_g_message_box_bg_color', color);
+                        }
 
                         // if data-update-2-type and data-update-2-selector exists
                         if ($(element).attr('data-update-2-type') && $(element).attr('data-update-2-selector')) {
@@ -366,9 +374,48 @@ document.addEventListener('DOMContentLoaded', function () {
                     $(".s1_icon_settings").hide(200);
                 }
             });
-            
+
+            // if m fullwidth is checked then show m_fullwidth_description else hide
+            $(".cs_m_fullwidth input").on("change", function (e) {
+                var descripton = $(this).closest('.cs_m_fullwidth').find(".m_fullwidth_description");
+                if ($(this).is(':checked')) {
+                    $(descripton).show(200);
+                } else {
+                    $(descripton).hide(200);
+                }
+            });
+
 
         }
+
+        // url structure - custom url..
+        function url_structure() {
+            console.log('url_structure()');
+
+            function handleUrlStructureToggle(selector, wrapSelector) {
+                const $select = $(selector);
+                const $wrap = $(wrapSelector);
+
+                function toggleWrap() {
+                    const selectedVal = $select.find(':selected').val();
+                    if (selectedVal === 'custom_url') {
+                        $wrap.show(500);
+                    } else {
+                        $wrap.hide(500);
+                    }
+                }
+
+                // Initial check
+                toggleWrap();
+
+                // On change
+                $select.on('change', toggleWrap);
+            }
+
+            handleUrlStructureToggle('.url_structure_d', '.custom_url_desktop');
+            handleUrlStructureToggle('.url_structure_m', '.custom_url_mobile');
+        }
+        url_structure();
 
 
         // call to actions
@@ -796,7 +843,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     console.log('intlTelInput not loaded..');
                     throw new Error('intlTelInput not loaded..');
                 }
-                
+
+                // // all intl inputs
+                // console.log('all_intl_instances');
+                // console.log(all_intl_instances);
+
             }
 
         }
@@ -805,6 +856,10 @@ document.addEventListener('DOMContentLoaded', function () {
         function intl_init(v) {
 
             console.log('intl_init()');
+            console.log(v);
+            
+            var attr_value = $(v).attr("value");
+            console.log('attr_value: ' + attr_value);
 
             var hidden_input = $(v).attr("data-name") ? $(v).attr("data-name") : 'ht_ctc_chat_options[number]';
             console.log(hidden_input);
@@ -851,11 +906,20 @@ document.addEventListener('DOMContentLoaded', function () {
                     countryOrder: pre_countries,
                     separateDialCode: true,
                     containerClass: 'intl_tel_input_container',
+                    // countrySearch: false,
 
                     utilsScript: ht_ctc_admin_var.utils
                 };
 
-                intl = intlTelInput(v, values );
+                intl = intlTelInput(v, values);
+
+                // all_intl_instances.push(intl);
+
+                // Fix: Input display issue – auto-parsing fails for certain numbers (value is saved and retrieved correctly from DB)
+                if (attr_value && attr_value.length > 8) {
+                    console.log('set number: ' + attr_value);
+                    intl.setNumber(attr_value);
+                }
             }
 
             return intl;
@@ -893,7 +957,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 if (changed.isValidNumber()) {
                     // to display in format
-                    console.log('valid number');
+                    console.log('valid number: ' + changed.getNumber());
 
                     // issue here.. setNumber ~ uses for for formating..
                     // console.log(changed.getNumber());
@@ -907,6 +971,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         new CustomEvent("ht_ctc_admin_event_valid_number", { detail: { d } })
                     );
 
+                } else {
+                    console.log('invalid number: ' + changed.getNumber());
                 }
             });
 
@@ -928,6 +994,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
         }
+
 
         function add_prefer_countrys(country_code) {
 
@@ -1026,9 +1093,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 $('.g_an_param_order').val(g_an_param_order);
             });
 
-            
-
-
 
             // fb pixel
 
@@ -1101,8 +1165,6 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
 
-
-
             // Remove params
             $('.ctc_an_params').on('click', '.an_param_remove', function (e) {
                 console.log('on click: an_param_remove');
@@ -1128,13 +1190,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-
-
-
-
-
-
-
+        
 
 
     });

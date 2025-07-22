@@ -1,6 +1,6 @@
 <?php
 /**
- * sidebar content
+ * sidebar content - admin main page
  */
 
 
@@ -20,6 +20,9 @@ $othersettings = get_option('ht_ctc_othersettings');
                         <span class="right_icon dashicons dashicons-arrow-down-alt2"></span>
                     </div>	
                     <div class="collapsible-body">
+                        <p class="description" style="font-size:14px;line-height:1.4;margin:10px 0;">
+                            Got a question? 😊 We’d love to hear from you!
+                        </p>
                         <?php
                         if ( defined( 'HT_CTC_PRO_VERSION' ) ) {
                             ?>
@@ -27,7 +30,9 @@ $othersettings = get_option('ht_ctc_othersettings');
                             <?php
                         } else {
                             ?>
-                            <p class="description"><a target="_blank" href="https://wordpress.org/support/plugin/click-to-chat-for-whatsapp/#new-topic-0"> Click to Chat</a></p>
+                            
+                            <!-- Click to Chat — Forum -->
+                            <p class="description"><a target="_blank" href="https://wordpress.org/support/plugin/click-to-chat-for-whatsapp/#new-topic-0">Contact Us</a></p>
                             <?php
                         }
                         do_action('ht_ctc_ah_admin_sidebar_contact_details' );
@@ -55,7 +60,7 @@ $othersettings = get_option('ht_ctc_othersettings');
                             <p class="description">📝 Form Filling</p>
                             <p class="description">👥 Multi-Agent Support</p>
                             <p class="description">&emsp;⏳ Different time ranges</p>
-                            <p class="description">&emsp;👻 Hide agent when offline</p>
+                            <p class="description">&emsp;🔒 Hide agent when offline</p>
                             <p class="description">&emsp;⏰ Display offline agent with next available time</p>
                             <p class="description">🎲 Random Numbers</p>
                             <p class="description">🌍 Country-Based Display (New)</p>
@@ -71,9 +76,9 @@ $othersettings = get_option('ht_ctc_othersettings');
                             <p class="description">&emsp;📅 Selected days in a week</p>
                             <p class="description">&emsp;🕓 Selected time range in a day</p>
                             <p class="description">&emsp;👤 Website visitor login status</p>
-                            <p class="description">🔗 Dynamic Webhooks with variables</p>
+                            <p class="description">🌐 Dynamic variables for Webhooks</p>
+                            <p class="description">🔗 Custom URL</p>
                             <p class="description">📍 Fixed/Absolute Position Types</p>
-                            <p class="description">🛒 Add WhatsApp to WooCommerce Product Pages</p>
                             <p class="description">👋 Greetings Actions:</p>
                             <p class="description">&emsp;⏰ Time-based</p>
                             <p class="description">&emsp;🖱️ Scroll-based</p>

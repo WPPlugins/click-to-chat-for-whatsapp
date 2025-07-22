@@ -1,9 +1,9 @@
 === Click to Chat - HoliThemes ===
 Requires at least: 4.7
-Tested up to: 6.7
+Tested up to: 6.8.2
 Requires PHP: 5.6
-Contributors: holithemes
-Stable tag: 4.12
+Contributors: HoliThemes
+Stable tag: 4.26
 Tags: whatsapp, whatsapp business, click to chat, whatsapp chat, WooCommerce WhatsApp
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,6 +24,10 @@ Add 'WhatsApp' or 'WhatsApp Business' Number and let your website visitors conta
 
 **💻 Desktop:** Direct visitors to the WhatsApp Desktop App or Web WhatsApp page (web.whatsapp.com)
 
+New in 4.26: Custom URL: WhatsApp Channel URL
+* Now we can add a WhatsApp Channel URL in the plugin settings, allowing visitors to join your WhatsApp Channel directly.
+
+https://youtu.be/O_BF9rhazvI
 
 == 💎 Styles ==
 
@@ -57,13 +61,10 @@ The custom design element will navigate to WhatsApp based on plugin settings (Wh
 
 == 🎉 Greetings Dialog ==
 
-Encourage user participation by displaying the right message at the right time.
+Add customizable greeting dialogs for boosting user attention and increasing interaction. Seamlessly integrate these greetings into your website for better engagement.
 
-Add the greeting dialog text, Image/GIf, emojis with the rich text editor.
-Font can well decorate with font size, font family, links, text color, text background color, bold, italic, list, alignment, and more.
-
-* [Greetings-1](https://holithemes.com/plugins/click-to-chat/greetings-1/): Customizable Design
-* [Greetings-2](https://holithemes.com/plugins/click-to-chat/greetings-2/): Content Specific Design
+* [Greetings-1](https://holithemes.com/plugins/click-to-chat/greetings-1/) - Customizable Design: Personalize the design to match your branding with full control over fonts, colors, images, and more.
+* [Greetings-2](https://holithemes.com/plugins/click-to-chat/greetings-2/) - Content Specific: Deliver focused messages that resonate effectively with your users.
 
 = 📝 Form Filling =
 
@@ -89,9 +90,11 @@ PRO: [Multi-Agent](https://holithemes.com/plugins/click-to-chat/multi-agent)
 
 = ⌛ Greetings Actions =
 
-* **Click**: Displays Greetings when clicked on any element with the Class name: 'ctc_greetings'
-* **ViewPort**: Displays Greetings When an element is in/reached viewport(25% margin) with the Class name: 'ctc_greetings_now' [PRO]
-* **Time, Scroll** Display Greetings based on time, scroll [PRO]
+* **Click Action**: Displays greeting dialog when a user clicks on any element with the class name: ‘ctc_greetings’.
+* **ViewPort Action**: Displays Greetings When an element is in/reached viewport(25% margin) with the Class name: 'ctc_greetings_now' [PRO]
+* **Time, Scroll Actions**: Display Greetings based on time, scroll [PRO]
+
+These actions enhance user interaction by triggering greetings at the right moments, improving engagement and support efficiency.
 
 [Actions](https://holithemes.com/plugins/click-to-chat/greetings-actions/)
 
@@ -210,33 +213,40 @@ Connect other applications using Integrate, Automation tools like Zapier, IFTTT,
 
 == ⭐ PRO ==
 
-* Random Numbers
 * Multi-Agent: Displays multiple WhatsApp chat accounts
-    * Set Multiple time ranges for each agent
-    * Hide or Display agent with the next available time
+    * Set multiple time ranges for each agent's availability
+    * Hide offline agents or display agent when offline with next available time
+* Random Numbers: Navigates to a random WhatsApp number from the predefined list
+* Form: Get the necessary information from the website visitors, before initiating the chat
+    * Get an email notification when the user fills out the form.
+    * Use webhooks to send form data to external apps in real-time for seamless integration.
+    * Prefill WhatsApp messages with user-provided form data to streamline conversations
 * Business hours: Offline/Online Settings
-    * Change WhatsApp number When Offline
-    * Change call to Action When Offline
-    or 
-    * Hide When Offline
-    * Show/Hide on selected time range in a day
-    * Show/Hide on selected days in a week
+    * Set business hours for a specific time range within a day, specific days in a week.
+    * Hide the widget during offline hours or automatically change the WhatsApp numbers and call to action.
 * Display based on website visitor's country
 * Webhooks - Dynamic variables
-    * {url} - replace with current page URL
-    * {time} - time the user interacted with WhatsApp Button/Icon
-    * {number} - WhatsApp Number for that icon/button
-* Greetings
-    * Greetings From filling before initiating the chat
-    * Actions: Display/reappear based on Time, Page Scroll, Click, ViewPort(When an element is in/reached ViewPort)
+    * {url} - Current page URL.
+    * {time} - Time user interacted with the WhatsApp Button/Icon.
+    * {number} - WhatsApp Number associated with the icon/button.
+    * Get values from url parameters by adding name with in single square brackets E.g. [gclid], [utm_source]
+    * Get values from cookies by adding the name with in double square brackets. E.g. [[cookie_name]]
+* Get additional values at Google Analytics, Meta Pixel
+    * Get values from url parameters. E.g. [gclid], [utm_source]
+    * Get values from cookies. E.g. [[cookie_name]]
+* Greetings Actions: (for all greeting dialogs: Greetings-1, Greetings-2, Form, Multi-agent)
+    * Display greetings dynamically based on user actions such as 
+        * Time: Time spent on the page, 
+        * Scroll: Page scroll percentage, 
+        * Click: specific button clicks 
+        * ViewPort: when an element becomes visible in the viewport.
 * Position to place
     * Fixed: Fixed position on the screen (default position)
-    * Absolute: Fixed position to the body content. (Moves as the user scrolls the page)
-* Time Delay - Displays WhatsApp after some time delay
-* Scroll Action - Displays WhatsApp after user scrolls the page by a given percentage
+    * Absolute: Fixed position to the body content. (Moves when the user scrolls the page)
+* Time Delay & Scroll Delay: Display WhatsApp widget after a specified time delay or once the user scrolls a certain percentage of the page.
 * Display based on Website visitor's login status
-* Page-level settings - Change styles, time delay, scroll delay, Greetings Template, and Greetings Content
-* WooCommerce
+* Page-level settings: Fine-tune WhatsApp button behavior for individual pages. Change styles, time delays, scroll delay, Greetings Template, and Greetings Content
+* WooCommerce: Customize WhatsApp widget behavior specifically for WooCommerce pages
     * Overwrite greetings template, Content for Single product pages.
     * Overwrite settings for Shop, Checkout, and Account pages at page-level settings
 
@@ -266,7 +276,7 @@ We highly concentrate on speed and performance.
 
 == 👓 Display Settings == 
 
-Show/Hide styles based on 
+Customize the visibility of the widget by showing or hiding styles based on specific settings, such as:
 
 * Post type
 * Post Id
@@ -527,15 +537,70 @@ Thank you so much in advance from "Click to Chat" Team
 * Upload "Click-to-Chat" folder to the "/wp-content/plugins/" directory.
 * Activate the plugin through the "Plugins" menu in WordPress.
 
-= From Dashboard ( WordPress admin ) =
-* When a new version is released - we can see the 'update now' link at wp-admin -> plugins
-* click on 'update now'
-or
-* since WordPress 5.5, If auto update for the plugin is enabled, the plugin will update automatically when a new version is released
-
-After Activating the plugin, add a WhatsApp Number in the plugin settings.
+= From WordPress Dashboard =
+* From wp-admin -> plugins
+* Click Update now when a new version is available
+* Or enable Auto-updates to update automatically
 
 == Changelog ==
+
+= 4.26 =
+* Custom URL feature is now available in this main plugin. We can add WhatsApp Chanel URL in the plugin settings to open WhatsApp Channel. 
+* Enhancement: Page level settings design.
+
+= 4.25 =
+* Fix: Greeting dialog modal not displaying correctly due to z-index issues when certain background elements were present.
+
+= 4.24 =
+* Fixed: Page-level settings now work correctly on the WooCommerce Shop page.
+* Improved: Better visual styling for the base widget.
+
+= 4.23 =
+🚨 Important Update
+* ✨ New Feature: Greetings Dialog can now appear as a modal for better visibility and UX.
+* 🛠️ Fix: Resolved an issue where the Greetings Dialog was not displaying correctly when the base widget was positioned at the top.
+* 🛠️ Fix: On iPhone Chrome, the Share feature now opens WhatsApp correctly without opening a new tab.
+* 🔧 Improvement: When a WhatsApp number is not set, the admin notice is now displayed using a more reliable and secure method — instead of using JS .html().
+
+= 4.22 =
+* The Custom Image widget now automatically uses the image file name as the alt attribute
+* Settings to disable page-level settings.
+
+= 4.21 =
+* Fix: Resolved issue where phone numbers with +1888 prefix were not being saved in settings.
+
+= 4.20 =
+* New: Added {{price}} variable for WooCommerce product pages to display price with currency symbol, thousand separator, and decimal separator.
+* Fix: Resolved conflict with some themes caused by animation class name.
+
+= 4.19 =
+* Fix: PHP Error. Thanks, Malae, for reporting it!
+
+= 4.18 =
+* Fix: Resolved an issue where the Style-5 profile image was displaying above the greetings dialog on mobile devices.
+* Fix: Corrected the border alignment in Style-5.
+* Enhancement: Admin Demo for better usability
+
+= 4.17 =
+* Fix: Display Widget as an Add to Cart like button is not working on the WooCommerce single product page, Archive list.
+
+= 4.16 =
+* Added 'Alt' attribute value for greetings header image
+* Fix: Style-7, Style-7 Extend hover effects not working.
+
+= 4.15 = 
+* Fix: Page-level settings not working properly.
+* Fix: Alignment issues at admin setting pages
+
+= 4.14 =
+* Enhancement: Show or hide the admin demo.
+
+= 4.13 =
+* Fix: Alignment issues at admin setting pages
+
+= 4.12.1 =
+* Fix: Hover effects for Style-7 Extend
+* Fix: Dual lines issue for Style-8 with large call to action text
 
 = 4.12 =
 * Fix: Custom CSS Code block not allowing quotes at front end
