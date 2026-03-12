@@ -3,7 +3,7 @@ Requires at least: 4.7
 Tested up to: 6.9
 Requires PHP: 5.6
 Contributors: HoliThemes
-Stable tag: 4.37
+Stable tag: 4.38
 Tags: whatsapp, whatsapp business, click to chat, whatsapp chat, WooCommerce WhatsApp
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -400,7 +400,7 @@ country code +1
 number: 6123456789
 ** WhatsApp number: 16123456789 **
 
-(WhatsApp Number)[https://holithemes.com/plugins/click-to-chat/whatsapp-number/]
+[WhatsApp Number](https://holithemes.com/plugins/click-to-chat/whatsapp-number/)
 
 
 = Pre-filled Message =
@@ -525,7 +525,7 @@ Share Text - E.g.
 
 = AMP Compatibility =
 
-Click to Chat is Compatible with (AMP)[https://wordpress.org/plugins/amp/] plugin. AMP won't load plugins JavaScript files so limited functionality available.
+Click to Chat is Compatible with [AMP](https://wordpress.org/plugins/amp/) plugin. AMP won't load plugins JavaScript files so limited functionality available.
 
 = 🔧 Basic Troubleshooting = 
 
@@ -534,7 +534,7 @@ Click to Chat is Compatible with (AMP)[https://wordpress.org/plugins/amp/] plugi
     * Server side cache (some hosting providers adds cache functionality by default)
     * CDN cache (Cache invalidation)
 * Check Display settings
-* (page level settings)[https://holithemes.com/plugins/click-to-chat/change-values-at-page-level/]
+* [page level settings](https://holithemes.com/plugins/click-to-chat/change-values-at-page-level/)
 
 ✍️ For any queries, please contact us.
 
@@ -576,6 +576,10 @@ If you prefer to update manually, your settings will remain perfectly intact in 
 5. Go to the **Plugins** menu in your WordPress admin dashboard and ensure the plugin is **Active**.
 
 == Changelog ==
+
+= 4.38 =
+* Fix: Style 6 initial color not applied.
+* Fix: Greetings dialog loads fallback values if not found in the database.
 
 = 4.37 =
 * Fix: Webhook not working with some integration tools.
