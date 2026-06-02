@@ -3,7 +3,7 @@ Requires at least: 4.7
 Tested up to: 7.0
 Requires PHP: 5.6
 Contributors: HoliThemes
-Stable tag: 4.39
+Stable tag: 4.40
 Tags: whatsapp, whatsapp business, click to chat, whatsapp chat, WooCommerce WhatsApp
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -556,6 +556,10 @@ Thank you for your support!
 
 == Changelog ==
 
+= 4.40 =
+* Enhancement: Admin UI improvements for better user experience.
+* Fix: Minor bug fixes and performance optimizations.
+
 = 4.39 =
 * Fix: WooCommerce single product page widget configuration with multilingual plugins.
 * Fix: Homepage settings were incorrectly inherited from other pages when not set as a single page.
@@ -584,14 +588,8 @@ Thank you for your support!
 
 == Upgrade Notice ==
 
+= 4.40 =
+Admin UI improvements and minor bug fixes. Update recommended.
+
 = 4.39 =
 Fixes WooCommerce single product page widget config with multilingual plugins and homepage settings inheritance. Update recommended.
-
-= 4.38 =
-Fixes Style 6 initial color and greetings dialog fallback values.
-
-= 4.37 =
-Fixes webhook compatibility with some integration tools.
-
-= 4.36 =
-Enhanced Google Analytics feature.
