@@ -26,7 +26,7 @@ const loadLibrary = () => {
 	const paths = ( window.ht_ctc_admin_var && window.ht_ctc_admin_var.paths ) || {};
 
 	if ( ! paths.phoneInput || ! paths.phoneInput.intlTelInput ) {
-		log( 'IntlInput', 'intlTelInput path not provided' );
+		log( 'PhoneInput', 'intlTelInput path not provided' );
 		return Promise.resolve( null );
 	}
 
@@ -35,7 +35,7 @@ const loadLibrary = () => {
 		import( /* webpackIgnore: true */ paths.phoneInput.intlTelInput ) )
 		.then( ( module ) => module.default || null )
 		.catch( ( error ) => {
-			log( 'IntlInput', 'failed to load intl-tel-input', error );
+			log( 'PhoneInput', 'failed to load intl-tel-input', error );
 			libPromise = null; // allow a later retry
 			return null;
 		} );
@@ -90,14 +90,17 @@ const buildUiTranslations = ( source, locale ) => {
 };
 
 /**
- * Initialize Intl Input
+ * Initialize the phone input(s) within a scope.
+ *
+ * Name is referenced by PHP as modulesPath.phoneInput.method — keep the two in
+ * sync when renaming.
  *
  * @param {string}      className Visible input class to initialise.
  * @param {Document|Element} context Scope to search within.
  * @param {Object}      app       App instance (event bus).
  * @returns {Promise<void>}
  */
-export const initIntlInput = async ( className = 'intl_number', context = document, app = null ) => {
+export const initPhoneInput = async ( className = 'intl_number', context = document, app = null ) => {
 	const currentApp = app || window.HTCtcAdminApp;
 
 	try {
@@ -131,7 +134,7 @@ export const initIntlInput = async ( className = 'intl_number', context = docume
 
 		intl_onchange( context, currentApp );
 	} catch ( error ) {
-		log( 'IntlInput', 'initIntlInput error:', error );
+		log( 'PhoneInput', 'initPhoneInput error:', error );
 	}
 };
 
@@ -259,13 +262,13 @@ const intl_init = ( element, intlTelInput, uiTranslations = null ) => {
 				}
 			} )
 			.catch( ( err ) => {
-				log( 'IntlInput', 'Error resolving intl.promise', err );
+				log( 'PhoneInput', 'Error resolving intl.promise', err );
 			} );
 
 		return intl;
 
 	} catch ( error ) {
-		log( 'IntlInput', 'intl_init global error', error );
+		log( 'PhoneInput', 'intl_init global error', error );
 		return null;
 	}
 };
@@ -324,11 +327,11 @@ const keepDropdownWidthInSync = ( element ) => {
 					panel.style.height = `${height}px`;
 				}
 			} catch ( error ) {
-				log( 'IntlInput', 'dropdown width sync failed', error );
+				log( 'PhoneInput', 'dropdown width sync failed', error );
 			}
 		} );
 	} catch ( error ) {
-		log( 'IntlInput', 'keepDropdownWidthInSync error', error );
+		log( 'PhoneInput', 'keepDropdownWidthInSync error', error );
 	}
 };
 
@@ -369,7 +372,7 @@ const createHiddenInput = ( element, hidden_input_name ) => {
 
 		return hiddenInput;
 	} catch ( error ) {
-		log( 'IntlInput', 'createHiddenInput error', error );
+		log( 'PhoneInput', 'createHiddenInput error', error );
 		return null;
 	}
 };
@@ -503,7 +506,7 @@ const intl_onchange = ( context = document, currentApp ) => {
 			} );
 		} );
 	} catch ( error ) {
-		log( 'IntlInput', 'intl_onchange error', error );
+		log( 'PhoneInput', 'intl_onchange error', error );
 	}
 };
 
@@ -558,7 +561,7 @@ const countryLookup = () => {
 		} )
 		.catch( ( err ) => {
 			// Surface silent country-detection failures to dev/QA via the browser console; production users never see this.
-			console.warn( '[ht_ctc] IntlInput: country detection failed, defaulting to US', err );
+			console.warn( '[ht_ctc] PhoneInput: country detection failed, defaulting to US', err );
 			return 'us';
 		} )
 		.finally( () => {
